@@ -53,12 +53,14 @@ const RegisterStep3Dealer = ({ verifiedData }) => {
     <AnimatedBackground>
       <div className="auth-card" style={{ maxWidth: "560px" }}>
         <div className="text-center mb-6 relative z-10 flex flex-col items-center">
-          <div className="px-5 py-2.5 rounded-xl bg-[#3b38e4] hover:bg-[#302dc4] text-white font-bold text-sm shadow-md shadow-[#3b38e4]/25 hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 mx-auto mb-3 w-fit">
-            <img src="/logo.png" alt="KrishiDhara Logo" className="h-5 w-auto object-contain" />
-          </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Dealer Profile</h1>
-          <p className="text-xs font-bold text-slate-600 bg-white/80 backdrop-blur-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200/90 shadow-sm mt-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3b38e4]"></span>
+          <img
+            src="/logo.png"
+            alt="KrishiDhara Logo"
+            className="h-16 w-auto mx-auto object-contain mb-3 drop-shadow-xl"
+          />
+          <h1 className="text-3xl font-extrabold text-white tracking-tight drop-shadow">Dealer Profile</h1>
+          <p className="text-xs font-bold text-primary-200 bg-black/40 backdrop-blur-md inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-white/20 shadow-sm mt-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary-400"></span>
             Complete your agricultural dealer profile
           </p>
         </div>
@@ -85,11 +87,11 @@ const RegisterStep3Dealer = ({ verifiedData }) => {
             </div>
 
             {/* Status — display only */}
-            <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
-              <p className="text-xs text-slate-500 font-medium mb-1">Account Status</p>
+            <div className="bg-white/10 border border-white/15 rounded-xl px-4 py-3 backdrop-blur-sm">
+              <p className="text-xs text-white/60 font-medium mb-1">Account Status</p>
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-sm animate-pulse"></span>
-                <span className="text-sm font-bold text-slate-800 tracking-wide">Active</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-primary-400 shadow-sm animate-pulse"></span>
+                <span className="text-sm font-bold text-white tracking-wide">Active</span>
               </div>
             </div>
 

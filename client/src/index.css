@@ -15,7 +15,7 @@
   }
 
   body {
-    @apply font-sans bg-surface-50 text-gray-900 min-h-screen;
+    @apply font-sans bg-[#0a140d] text-white min-h-screen;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -24,35 +24,34 @@
 }
 
 @layer components {
-  /* ── Form Input (SapphireIQ light / adaptive) ── */
+  /* ── Form Input (Agricultural Dark Glass) ───────────────────── */
   .input-field {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm
-           placeholder:text-slate-400
-           focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] focus:-translate-y-0.5 focus:shadow-md
-           disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400
+    @apply w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white shadow-sm
+           backdrop-blur-md placeholder:text-white/40
+           focus:outline-none focus:ring-2 focus:ring-primary-400/60 focus:border-primary-400/80 focus:bg-white/15 focus:shadow-md
+           disabled:cursor-not-allowed disabled:bg-white/5 disabled:text-white/40
            transition-all duration-300;
   }
 
   .input-field.error {
-    @apply border-red-400 focus:ring-red-400;
+    @apply border-red-400/80 focus:ring-red-400/50;
   }
 
   /* ── Label ──────────────────────────────────────────────────── */
   .input-label {
-    @apply block text-sm font-semibold text-slate-700 mb-1.5;
+    @apply block text-sm font-medium text-white/85 mb-1.5;
   }
 
-  /* ── Primary Button (SapphireIQ electric indigo) ──────────────── */
+  /* ── Primary Button (KrishiDhara Emerald Green) ─────────────── */
   .btn-primary {
     @apply relative overflow-hidden inline-flex items-center justify-center gap-2
-           rounded-xl bg-[#3b38e4] hover:bg-[#302dc4] px-6 py-3 text-sm font-bold text-white
-           shadow-md shadow-[#3b38e4]/25 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-95
-           focus:outline-none focus:ring-2 focus:ring-[#3b38e4] focus:ring-offset-2
+           rounded-xl bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 px-6 py-3 text-sm font-bold text-white
+           shadow-lg shadow-primary-500/25 hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-[#102015]
            disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-md
-           transition-all duration-300 w-full;
+           transition-all duration-300 w-full cursor-pointer;
   }
 
-  /* Shimmer effect inside primary button */
   .btn-primary::after {
     content: '';
     @apply absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg];
@@ -61,86 +60,114 @@
     @apply animate-shimmer;
   }
 
-  /* ── Secondary / Outline Button ─────────────── */
+  /* ── Secondary / Outline Button ─────────────────────────────── */
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2
-           rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 backdrop-blur-sm
-           shadow-sm hover:bg-slate-50 hover:border-slate-300 hover:-translate-y-0.5 active:bg-slate-100 active:translate-y-0 active:scale-95
-           focus:outline-none focus:ring-2 focus:ring-[#3b38e4] focus:ring-offset-2
+           rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md
+           shadow-sm hover:bg-white/20 hover:border-white/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-[#102015]
            disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0
-           transition-all duration-300 w-full;
+           transition-all duration-300 w-full cursor-pointer;
   }
 
-  /* ── Ghost Button (for links like "Back") ───── */
+  /* ── Ghost Button ───────────────────────────────────────────── */
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-1.5
-           text-sm font-semibold text-[#3b38e4] hover:text-[#302dc4]
+           text-sm font-medium text-primary-300 hover:text-primary-200
            focus:outline-none focus:underline hover:scale-105 active:scale-95
-           transition duration-300;
+           transition duration-300 cursor-pointer;
   }
 
-  /* ── Card (SapphireIQ pure white card with subtle border & shadow) ────────────── */
+  /* ── Glassmorphism Dashboard Surfaces ───────────────────────── */
+  .kd-glass {
+    @apply backdrop-blur-xl bg-black/35 border border-white/15 shadow-xl;
+  }
+
+  .kd-glass-card {
+    @apply backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl shadow-xl
+           hover:bg-black/45 hover:border-white/25 transition-all duration-300;
+  }
+
+  .kd-glass-panel {
+    @apply backdrop-blur-xl bg-black/40 border border-white/15 rounded-2xl shadow-xl;
+  }
+
+  .kd-glass-subcard {
+    @apply bg-white/5 border border-white/10 rounded-xl;
+  }
+
+  .kd-select {
+    @apply w-full rounded-xl border border-white/20 bg-black/45 px-3.5 py-2.5 text-sm text-white
+           focus:outline-none focus:ring-2 focus:ring-primary-400/50 focus:border-primary-400/70
+           transition-all cursor-pointer;
+  }
+
+  /* ── Card & Auth Glass Card ─────────────────────────────────── */
   .card {
-    @apply rounded-2xl bg-white shadow-sm border border-slate-200/80 p-6 sm:p-8 relative z-10
-           hover:shadow-md hover:border-[#3b38e4]/40 transition-all duration-300;
+    @apply rounded-3xl bg-black/35 shadow-xl border border-white/15 p-6 sm:p-8 backdrop-blur-xl relative z-10
+           hover:bg-black/45 hover:border-white/25 transition-all duration-500;
   }
 
-  /* ── Auth glass card (SapphireIQ clean white card with ambient indigo glow) ────────── */
   .auth-glass-card {
-    @apply rounded-3xl bg-white/95 border border-slate-200/90 p-8 sm:p-10 backdrop-blur-xl relative z-10
-           shadow-[0_20px_50px_rgba(59,56,228,0.08),0_1px_3px_rgba(0,0,0,0.05)] hover:border-[#3b38e4]/40 transition-all duration-500;
+    @apply rounded-3xl bg-black/45 border border-white/20 p-6 sm:p-8 backdrop-blur-xl relative z-10
+           shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] hover:border-white/30 transition-all duration-500;
   }
 
-  /* ── Page container ─────────────────────────── */
+  /* ── Page container ─────────────────────────────────────────── */
   .page-container {
-    @apply min-h-screen relative overflow-hidden flex items-center justify-center px-4 py-12 bg-[#f8faff];
+    @apply min-h-screen relative overflow-hidden flex items-center justify-center px-4 py-12 bg-[#0a140d];
   }
 
-  /* ── Auth card wrapper ──────────────────────── */
+  /* ── Auth card wrapper ──────────────────────────────────────── */
   .auth-card {
     @apply w-full max-w-md relative z-10 animate-slide-up;
   }
 
-  /* ── Error text ─────────────────────────────── */
+  /* ── Error text ─────────────────────────────────────────────── */
   .error-text {
-    @apply text-xs text-red-500 mt-1 animate-fade-in;
+    @apply text-xs text-red-400 mt-1 animate-fade-in;
   }
 
-  /* ── Skill/Product chip ─────────────────────── */
+  /* ── Skill / Product chip & Green Rounded Pill Tags ─────────── */
   .chip {
-    @apply inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold
-           cursor-pointer select-none transition-all duration-300;
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold
+           cursor-pointer select-none transition-all duration-200;
   }
 
   .chip-unselected {
-    @apply bg-slate-50 text-slate-600 border border-slate-200 hover:bg-indigo-50/60 hover:border-indigo-300 hover:text-[#3b38e4] hover:-translate-y-0.5 hover:shadow-sm;
+    @apply bg-white/10 text-white/80 border border-white/20 hover:bg-white/20 hover:border-primary-400/50 hover:text-white;
   }
 
   .chip-selected {
-    @apply bg-gradient-to-r from-[#00b4d8] via-[#3b38e4] to-[#8b5cf6] text-white border border-[#3b38e4] shadow-sm shadow-[#3b38e4]/20 scale-[1.02];
+    @apply bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-sm;
   }
 
-  /* ── Step indicator dot ─────────────────────── */
+  .kd-pill-green {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold
+           bg-emerald-100/95 text-emerald-900 border border-emerald-300/80 shadow-sm;
+  }
+
+  /* ── Step indicator dot ─────────────────────────────────────── */
   .step-dot {
     @apply flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-all duration-500 relative overflow-hidden;
   }
 
   .step-dot-active {
-    @apply bg-gradient-to-r from-[#00b4d8] to-[#3b38e4] text-white shadow-md shadow-[#3b38e4]/30 ring-4 ring-[#3b38e4]/20 scale-110;
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-glow ring-4 ring-primary-400/25 scale-110;
   }
 
   .step-dot-completed {
-    @apply bg-[#3b38e4] text-white shadow-sm;
+    @apply bg-primary-600 text-white shadow-sm;
   }
 
   .step-dot-pending {
-    @apply bg-slate-100 text-slate-400 border border-slate-200;
+    @apply bg-white/15 backdrop-blur-sm text-white/50 border border-white/25;
   }
 
   /* ── OTP Input box ──────────────────────────────────────────── */
   .otp-box {
-    @apply h-14 w-12 rounded-xl border-2 border-slate-200 bg-white text-center text-2xl font-bold text-slate-900 shadow-sm
-           focus:border-[#3b38e4] focus:ring-4 focus:ring-[#3b38e4]/20 focus:outline-none focus:-translate-y-1 focus:shadow-md
+    @apply h-14 w-12 rounded-xl border-2 border-white/25 bg-white/10 backdrop-blur-md text-center text-2xl font-bold text-white shadow-sm
+           focus:border-primary-400 focus:ring-4 focus:ring-primary-400/25 focus:outline-none focus:-translate-y-1 focus:shadow-md
            transition-all duration-300;
   }
 }
@@ -148,5 +175,12 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

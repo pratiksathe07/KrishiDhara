@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -186,16 +187,16 @@ const LabourRequirementModal = ({
     }
   };
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm"
         />
 
         {/* Modal Dialog */}
@@ -204,20 +205,20 @@ const LabourRequirementModal = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.25 }}
-          className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden z-10 my-8 flex flex-col max-h-[90vh]"
+          className="relative w-full max-w-2xl bg-[#0e1d13]/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden z-10 my-8 flex flex-col max-h-[90vh] text-white"
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#3b38e4] to-[#514deb] p-6 text-white shrink-0">
+          <div className="bg-gradient-to-r from-emerald-900/80 to-green-800/70 p-6 text-white shrink-0 border-b border-white/10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20">
-                  <Briefcase className="w-5 h-5 text-white" />
+                  <Briefcase className="w-5 h-5 text-primary-300" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold tracking-tight">
                     {isEditing ? "Edit Labour Requirement" : "Post Labour Requirement"}
                   </h2>
-                  <p className="text-xs text-indigo-100 font-medium">
+                  <p className="text-xs text-emerald-100/85 font-medium">
                     {isEditing
                       ? "Update requirement details and workers needed"
                       : "Find skilled agricultural workers for your farm tasks"}
@@ -227,7 +228,7 @@ const LabourRequirementModal = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white"
+                className="h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -240,29 +241,29 @@ const LabourRequirementModal = ({
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-2.5 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold"
+                className="flex items-start gap-2.5 p-3.5 bg-red-500/20 border border-red-400/30 text-red-200 rounded-xl text-xs font-semibold"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
+                <AlertCircle className="w-4 h-4 shrink-0 text-red-400 mt-0.5" />
                 <span>{formError}</span>
               </motion.div>
             )}
 
             {/* Title & Quick Suggestions */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Work Title <span className="text-rose-500">*</span>
+              <label className="block text-xs font-bold text-white/80 mb-1.5">
+                Work Title <span className="text-red-400">*</span>
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. 5 Workers needed for Cotton Harvesting"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-sm text-slate-800 placeholder-slate-400 font-medium transition"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/20 bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-sm text-white placeholder-white/40 font-medium transition"
                 maxLength={120}
                 required
               />
               <div className="flex flex-wrap gap-1.5 mt-2">
-                <span className="text-[11px] text-slate-400 font-semibold self-center mr-1">
+                <span className="text-[11px] text-white/50 font-semibold self-center mr-1">
                   Suggestions:
                 </span>
                 {COMMON_SUGGESTIONS.map((sug) => (
@@ -270,7 +271,7 @@ const LabourRequirementModal = ({
                     key={sug}
                     type="button"
                     onClick={() => setTitle(sug)}
-                    className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#3b38e4] hover:border-indigo-200 border border-slate-200 text-slate-600 font-medium transition"
+                    className="text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-primary-500/20 hover:text-primary-200 hover:border-primary-400/40 border border-white/15 text-white/75 font-medium transition cursor-pointer"
                   >
                     {sug}
                   </button>
@@ -281,40 +282,40 @@ const LabourRequirementModal = ({
             {/* Work Category / Skill & Urgency */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Work Category / Skill Required <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-white/80 mb-1.5">
+                  Work Category / Skill Required <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
                   <select
                     value={workType}
                     onChange={(e) => setWorkType(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-sm text-slate-800 font-semibold bg-white appearance-none cursor-pointer"
+                    className="w-full px-4 py-2.5 rounded-xl border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-sm text-white font-semibold bg-black/50 appearance-none cursor-pointer"
                     required
                   >
                     {LABOUR_SKILLS.map((skill) => (
-                      <option key={skill} value={skill}>
+                      <option key={skill} value={skill} className="bg-[#102015] text-white">
                         {skill}
                       </option>
                     ))}
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-white/50">
                     ▼
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-white/80 mb-1.5">
                   Urgency Level
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setUrgency("normal")}
-                    className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                    className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       urgency === "normal"
-                        ? "bg-slate-800 text-white border-slate-800 shadow-sm"
-                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                        ? "bg-primary-600 text-white border-primary-400 shadow-sm"
+                        : "bg-white/10 text-white/75 border-white/15 hover:bg-white/20"
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" /> Normal
@@ -322,10 +323,10 @@ const LabourRequirementModal = ({
                   <button
                     type="button"
                     onClick={() => setUrgency("urgent")}
-                    className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                    className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       urgency === "urgent"
-                        ? "bg-amber-500 text-white border-amber-500 shadow-sm shadow-amber-500/20"
-                        : "bg-white text-amber-700 border-amber-200 hover:bg-amber-50"
+                        ? "bg-amber-500 text-white border-amber-400 shadow-sm"
+                        : "bg-white/10 text-amber-300 border-amber-400/30 hover:bg-amber-500/20"
                     }`}
                   >
                     <Zap className="w-3.5 h-3.5 fill-current" /> Urgent ⚡
@@ -337,8 +338,8 @@ const LabourRequirementModal = ({
             {/* Workers Count & Daily Wage */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Number of Labours Needed <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-white/80 mb-1.5">
+                  Number of Labours Needed <span className="text-red-400">*</span>
                 </label>
                 <div className="flex items-center gap-2">
                   <button
@@ -348,19 +349,19 @@ const LabourRequirementModal = ({
                         String(Math.max(1, (parseInt(prev, 10) || 1) - 1))
                       )
                     }
-                    className="h-10 w-10 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 font-bold transition text-base shrink-0"
+                    className="h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white font-bold transition text-base shrink-0 cursor-pointer"
                   >
                     -
                   </button>
                   <div className="relative flex-1">
-                    <Users className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+                    <Users className="w-4 h-4 text-white/45 absolute left-3.5 top-3 pointer-events-none" />
                     <input
                       type="number"
                       min="1"
                       max="500"
                       value={laboursNeeded}
                       onChange={(e) => setLaboursNeeded(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-sm text-slate-800 font-bold"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/20 bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-sm text-white font-bold"
                       required
                     />
                   </div>
@@ -371,7 +372,7 @@ const LabourRequirementModal = ({
                         String((parseInt(prev, 10) || 1) + 1)
                       )
                     }
-                    className="h-10 w-10 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 font-bold transition text-base shrink-0"
+                    className="h-10 w-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white font-bold transition text-base shrink-0 cursor-pointer"
                   >
                     +
                   </button>
@@ -379,11 +380,11 @@ const LabourRequirementModal = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Daily Wage (₹ per worker) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-white/80 mb-1.5">
+                  Daily Wage (₹ per worker) <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-2.5 text-slate-400 font-bold text-sm">
+                  <span className="absolute left-3.5 top-2.5 text-white/50 font-bold text-sm">
                     ₹
                   </span>
                   <input
@@ -393,10 +394,10 @@ const LabourRequirementModal = ({
                     value={wagePerDay}
                     onChange={(e) => setWagePerDay(e.target.value)}
                     placeholder="450"
-                    className="w-full pl-8 pr-20 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-sm text-slate-800 font-bold"
+                    className="w-full pl-8 pr-20 py-2.5 rounded-xl border border-white/20 bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-sm text-white font-bold"
                     required
                   />
-                  <span className="absolute right-3 top-2.5 text-[11px] font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+                  <span className="absolute right-3 top-2.5 text-[11px] font-semibold text-white/60 bg-white/10 px-2 py-0.5 rounded-md">
                     / day
                   </span>
                 </div>
@@ -406,38 +407,38 @@ const LabourRequirementModal = ({
             {/* Start Date & Duration */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Work Start Date <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-white/80 mb-1.5">
+                  Work Start Date <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-white/45 absolute left-3.5 top-3 pointer-events-none" />
                   <input
                     type="date"
                     min={todayStr}
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-sm text-slate-800 font-medium"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/20 bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-sm text-white font-medium"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Duration (Days) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-bold text-white/80 mb-1.5">
+                  Duration (Days) <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
-                  <Clock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+                  <Clock className="w-4 h-4 text-white/45 absolute left-3.5 top-3 pointer-events-none" />
                   <input
                     type="number"
                     min="1"
                     max="180"
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
-                    className="w-full pl-10 pr-16 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-sm text-slate-800 font-medium"
+                    className="w-full pl-10 pr-16 py-2.5 rounded-xl border border-white/20 bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-sm text-white font-medium"
                     required
                   />
-                  <span className="absolute right-3 top-2.5 text-[11px] font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+                  <span className="absolute right-3 top-2.5 text-[11px] font-semibold text-white/60 bg-white/10 px-2 py-0.5 rounded-md">
                     days
                   </span>
                 </div>
@@ -445,14 +446,14 @@ const LabourRequirementModal = ({
             </div>
 
             {/* Location Section */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                  <MapPin className="w-4 h-4 text-[#3b38e4]" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                  <MapPin className="w-4 h-4 text-primary-400" />
                   <span>Farm Location Details</span>
                 </div>
                 {user?.farmerProfile && (
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-2 py-0.5 rounded-full">
                     Pre-filled from profile
                   </span>
                 )}
@@ -460,49 +461,49 @@ const LabourRequirementModal = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                 <div>
-                  <label className="block text-slate-500 font-semibold mb-1">Village</label>
+                  <label className="block text-white/60 font-semibold mb-1">Village</label>
                   <input
                     type="text"
                     value={village}
                     onChange={(e) => setVillage(e.target.value)}
                     placeholder="Village name"
-                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-slate-800 font-medium focus:outline-none focus:border-[#3b38e4]"
+                    className="w-full px-3 py-2 bg-black/30 rounded-lg border border-white/20 text-white font-medium focus:outline-none focus:border-primary-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 font-semibold mb-1">Taluka</label>
+                  <label className="block text-white/60 font-semibold mb-1">Taluka</label>
                   <input
                     type="text"
                     value={taluka}
                     onChange={(e) => setTaluka(e.target.value)}
                     placeholder="Taluka"
-                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-slate-800 font-medium focus:outline-none focus:border-[#3b38e4]"
+                    className="w-full px-3 py-2 bg-black/30 rounded-lg border border-white/20 text-white font-medium focus:outline-none focus:border-primary-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 font-semibold mb-1">District</label>
+                  <label className="block text-white/60 font-semibold mb-1">District</label>
                   <input
                     type="text"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="District"
-                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-slate-800 font-medium focus:outline-none focus:border-[#3b38e4]"
+                    className="w-full px-3 py-2 bg-black/30 rounded-lg border border-white/20 text-white font-medium focus:outline-none focus:border-primary-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 font-semibold mb-1">Gat No / Farm</label>
+                  <label className="block text-white/60 font-semibold mb-1">Gat No / Farm</label>
                   <input
                     type="text"
                     value={gatNo}
                     onChange={(e) => setGatNo(e.target.value)}
                     placeholder="e.g. 104/2"
-                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-slate-800 font-medium focus:outline-none focus:border-[#3b38e4]"
+                    className="w-full px-3 py-2 bg-black/30 rounded-lg border border-white/20 text-white font-medium focus:outline-none focus:border-primary-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-500 text-xs font-semibold mb-1">
+                <label className="block text-white/60 text-xs font-semibold mb-1">
                   Landmark / Specific Directions
                 </label>
                 <input
@@ -510,14 +511,14 @@ const LabourRequirementModal = ({
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="Near Hanuman temple, North gate road"
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#3b38e4]"
+                  className="w-full px-3 py-2 bg-black/30 rounded-lg border border-white/20 text-xs text-white font-medium focus:outline-none focus:border-primary-400"
                 />
               </div>
             </div>
 
             {/* Description / Instructions */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold text-white/80 mb-1.5">
                 Work Description & Facilities Provided
               </label>
               <textarea
@@ -525,25 +526,25 @@ const LabourRequirementModal = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Mention work timings (e.g. 8 AM - 5 PM), food/tea provision, tools needed, or any specific instructions for labours..."
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/30 focus:border-[#3b38e4] text-xs text-slate-800 placeholder-slate-400 font-medium transition resize-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/20 bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 text-xs text-white placeholder-white/40 font-medium transition resize-none"
                 maxLength={1000}
               />
             </div>
 
             {/* Footer Buttons */}
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-3">
+            <div className="pt-2 border-t border-white/10 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={loading}
-                className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-sm transition"
+                className="px-5 py-2.5 rounded-xl border border-white/20 text-white/85 hover:bg-white/10 font-bold text-sm transition cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-2.5 rounded-xl bg-[#3b38e4] hover:bg-[#302dc4] text-white font-bold text-sm shadow-md shadow-[#3b38e4]/25 hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-bold text-sm shadow-lg shadow-primary-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
               >
                 {loading ? (
                   <span>Saving...</span>
@@ -558,7 +559,8 @@ const LabourRequirementModal = ({
           </form>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 

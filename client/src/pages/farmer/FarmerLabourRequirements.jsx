@@ -181,21 +181,20 @@ const FarmerLabourRequirements = ({ user }) => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#3b38e4] via-[#4338ca] to-[#6366f1] p-6 sm:p-8 text-white shadow-xl shadow-[#3b38e4]/20 border border-indigo-400/20"
+        className="relative overflow-hidden rounded-3xl backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-teal-900/60 p-6 sm:p-8 text-white shadow-xl border border-emerald-400/25"
       >
-        <div className="absolute -top-16 -right-16 w-60 h-60 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-60 h-60 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-60 h-60 bg-primary-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider mb-3">
-              <Zap className="w-3.5 h-3.5 text-yellow-300 fill-yellow-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold uppercase tracking-wider mb-3">
+              <Zap className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
               <span>Labour Hiring & Requirements</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
               Post Labour Requirements
             </h1>
-            <p className="text-indigo-100 text-sm sm:text-base leading-relaxed font-medium">
+            <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed font-medium">
               Need workers for sowing, plowing, harvesting, or weeding? Post your work requirement here and connect with registered agricultural labours.
             </p>
           </div>
@@ -204,15 +203,15 @@ const FarmerLabourRequirements = ({ user }) => {
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center justify-center shadow-sm"
+              className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center justify-center shadow-sm cursor-pointer"
               title="Refresh requirements"
             >
-              <RefreshCw className={`w-5 h-5 ${refreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`w-5 h-5 text-primary-300 ${refreshing ? "animate-spin" : ""}`} />
             </button>
 
             <button
               onClick={handleOpenCreateModal}
-              className="px-6 py-3.5 rounded-2xl bg-white text-[#3b38e4] hover:bg-indigo-50 font-extrabold text-sm shadow-xl shadow-black/10 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+              className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-extrabold text-sm shadow-glow hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-5 h-5 stroke-[2.5]" />
               <span>Post New Requirement</span>
@@ -255,35 +254,35 @@ const FarmerLabourRequirements = ({ user }) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: i * 0.05 }}
-            className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all"
+            className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-xl hover:border-white/25 transition-all"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-2xl">{st.icon}</span>
-              <span className="text-[11px] font-semibold text-slate-400">{st.desc}</span>
+              <span className="text-[11px] font-semibold text-white/50">{st.desc}</span>
             </div>
             <p
               className={`text-2xl sm:text-3xl font-black ${
-                st.highlight ? "text-[#3b38e4]" : "text-slate-900"
+                st.highlight ? "text-primary-400" : "text-white"
               }`}
             >
               {st.value}
             </p>
-            <p className="text-xs text-slate-500 font-bold mt-0.5">{st.label}</p>
+            <p className="text-xs text-white/65 font-bold mt-0.5">{st.label}</p>
           </motion.div>
         ))}
       </div>
 
       {/* ── View Switcher & Controls ── */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-4 shadow-xl space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
           {/* Main Tabs */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab("my")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === "my"
-                  ? "bg-[#3b38e4] text-white shadow-md shadow-[#3b38e4]/25"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-primary-600 text-white shadow-md shadow-primary-500/25"
+                  : "bg-white/10 text-white/75 hover:bg-white/20"
               }`}
             >
               <span>My Posted Requirements</span>
@@ -291,7 +290,7 @@ const FarmerLabourRequirements = ({ user }) => {
                 className={`text-[11px] px-2 py-0.5 rounded-full ${
                   activeTab === "my"
                     ? "bg-white/20 text-white"
-                    : "bg-slate-200 text-slate-700"
+                    : "bg-white/15 text-white/80"
                 }`}
               >
                 {myRequirements.length}
@@ -300,10 +299,10 @@ const FarmerLabourRequirements = ({ user }) => {
 
             <button
               onClick={() => setActiveTab("marketplace")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === "marketplace"
-                  ? "bg-[#3b38e4] text-white shadow-md shadow-[#3b38e4]/25"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-primary-600 text-white shadow-md shadow-primary-500/25"
+                  : "bg-white/10 text-white/75 hover:bg-white/20"
               }`}
             >
               <span>Community Requirements</span>
@@ -311,7 +310,7 @@ const FarmerLabourRequirements = ({ user }) => {
                 className={`text-[11px] px-2 py-0.5 rounded-full ${
                   activeTab === "marketplace"
                     ? "bg-white/20 text-white"
-                    : "bg-slate-200 text-slate-700"
+                    : "bg-white/15 text-white/80"
                 }`}
               >
                 {marketplaceReqs.length}
@@ -321,15 +320,15 @@ const FarmerLabourRequirements = ({ user }) => {
 
           {activeTab === "my" && (
             <div className="flex items-center gap-1.5 self-end sm:self-auto">
-              <span className="text-xs text-slate-400 font-semibold mr-1">Status:</span>
+              <span className="text-xs text-white/55 font-semibold mr-1">Status:</span>
               {["all", "active", "completed"].map((st) => (
                 <button
                   key={st}
                   onClick={() => setSelectedStatus(st)}
-                  className={`text-xs px-2.5 py-1 rounded-lg font-bold capitalize transition ${
+                  className={`text-xs px-2.5 py-1 rounded-lg font-bold capitalize transition cursor-pointer ${
                     selectedStatus === st
-                      ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-emerald-100 text-emerald-900"
+                      : "bg-white/10 text-white/75 hover:bg-white/20"
                   }`}
                 >
                   {st}
@@ -342,13 +341,13 @@ const FarmerLabourRequirements = ({ user }) => {
         {/* Search & Skill Dropdown */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2 relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+            <Search className="w-4 h-4 text-white/45 absolute left-3.5 top-3 pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by title, village, taluka, or description..."
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] focus:bg-white transition"
+              className="w-full pl-10 pr-4 py-2 bg-white/10 rounded-xl border border-white/20 text-xs sm:text-sm text-white placeholder-white/45 font-medium focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 transition"
             />
           </div>
 
@@ -356,16 +355,16 @@ const FarmerLabourRequirements = ({ user }) => {
             <select
               value={selectedSkill}
               onChange={(e) => setSelectedSkill(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] focus:bg-white transition appearance-none cursor-pointer"
+              className="w-full px-3 py-2 bg-black/50 rounded-xl border border-white/20 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 transition appearance-none cursor-pointer"
             >
-              <option value="All">All Work Categories</option>
+              <option value="All" className="bg-[#102015] text-white">All Work Categories</option>
               {LABOUR_SKILLS.map((sk) => (
-                <option key={sk} value={sk}>
+                <option key={sk} value={sk} className="bg-[#102015] text-white">
                   {sk}
                 </option>
               ))}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 text-xs">
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-white/50 text-xs">
               ▼
             </div>
           </div>
@@ -374,25 +373,25 @@ const FarmerLabourRequirements = ({ user }) => {
 
       {/* ── Requirements List / Cards Grid ── */}
       {loading ? (
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-12 text-center shadow-sm">
-          <RefreshCw className="w-8 h-8 text-[#3b38e4] animate-spin mx-auto mb-3" />
-          <p className="text-slate-600 font-bold text-sm">Loading labour requirements...</p>
+        <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-12 text-center shadow-xl">
+          <RefreshCw className="w-8 h-8 text-primary-400 animate-spin mx-auto mb-3" />
+          <p className="text-white/65 font-bold text-sm">Loading labour requirements...</p>
         </div>
       ) : filteredRequirements.length === 0 ? (
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white border border-slate-200/90 rounded-3xl p-12 text-center shadow-sm"
+          className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-12 text-center shadow-xl"
         >
-          <div className="h-16 w-16 bg-indigo-50 border border-indigo-100 rounded-3xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm">
+          <div className="h-16 w-16 bg-white/10 border border-white/15 rounded-3xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm">
             📢
           </div>
-          <h3 className="text-slate-900 font-extrabold text-lg mb-1">
+          <h3 className="text-white font-extrabold text-lg mb-1">
             {activeTab === "my"
               ? "No labour requirements posted yet"
               : "No community requirements matching your search"}
           </h3>
-          <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mb-6">
+          <p className="text-white/60 text-xs sm:text-sm max-w-md mx-auto mb-6">
             {activeTab === "my"
               ? "Need workers for harvesting, weeding, sowing, or other farm tasks? Post your requirements now."
               : "Try clearing search filters or check back later for new labour opportunities."}
@@ -400,7 +399,7 @@ const FarmerLabourRequirements = ({ user }) => {
           {activeTab === "my" && (
             <button
               onClick={handleOpenCreateModal}
-              className="px-6 py-3 rounded-2xl bg-[#3b38e4] hover:bg-[#302dc4] text-white font-bold text-sm shadow-lg shadow-[#3b38e4]/25 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-bold text-sm shadow-glow hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Post Your First Requirement</span>
@@ -439,27 +438,27 @@ const FarmerLabourRequirements = ({ user }) => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
-                  className={`bg-white border rounded-3xl p-5 sm:p-6 shadow-sm transition-all duration-300 flex flex-col justify-between group hover:shadow-md ${
+                  className={`backdrop-blur-xl border rounded-3xl p-5 sm:p-6 shadow-xl transition-all duration-300 flex flex-col justify-between group text-white ${
                     isActive
-                      ? "border-slate-200/90 hover:border-[#3b38e4]/40"
-                      : "border-slate-200/60 bg-slate-50/50 opacity-90"
+                      ? "bg-black/35 border-white/15 hover:border-primary-400/45 hover:bg-black/45"
+                      : "bg-black/25 border-white/10 opacity-80"
                   }`}
                 >
                   <div className="space-y-4">
-                    {/* Header: Status, Urgency, WorkType */}
+                    {/* Header */}
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
                           className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full border shadow-sm ${
                             isActive
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                              ? "bg-primary-500/20 text-primary-300 border-primary-400/30"
                               : isCompleted
-                              ? "bg-blue-50 text-blue-700 border-blue-200"
-                              : "bg-slate-100 text-slate-600 border-slate-200"
+                              ? "bg-blue-500/20 text-blue-300 border-blue-400/30"
+                              : "bg-white/10 text-white/70 border-white/15"
                           }`}
                         >
                           {isActive && (
-                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="h-2 w-2 rounded-full bg-primary-400 animate-pulse" />
                           )}
                           {req.status === "active"
                             ? "Active / Open"
@@ -469,62 +468,62 @@ const FarmerLabourRequirements = ({ user }) => {
                         </span>
 
                         {isUrgent && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shadow-sm">
-                            <Zap className="w-3 h-3 fill-current text-amber-500" />
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 shadow-sm">
+                            <Zap className="w-3 h-3 fill-current text-amber-400" />
                             Urgent ⚡
                           </span>
                         )}
                       </div>
 
-                      <span className="text-xs font-bold px-3 py-1 rounded-xl bg-indigo-50 text-[#3b38e4] border border-indigo-200/80">
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
                         {req.workType}
                       </span>
                     </div>
 
                     {/* Title */}
                     <div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#3b38e4] transition-colors leading-snug">
+                      <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-primary-300 transition-colors leading-snug">
                         {req.title}
                       </h3>
                       {activeTab === "marketplace" && (
-                        <p className="text-xs text-slate-500 font-semibold mt-1">
-                          Posted by: <span className="text-slate-800">{farmerName}</span>
+                        <p className="text-xs text-white/60 font-semibold mt-1">
+                          Posted by: <span className="text-white">{farmerName}</span>
                         </p>
                       )}
                     </div>
 
                     {/* Metrics Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
                       <div>
-                        <span className="text-[11px] text-slate-400 font-bold block mb-0.5">
+                        <span className="text-[11px] text-white/50 font-bold block mb-0.5">
                           Workers Needed
                         </span>
-                        <div className="flex items-center gap-1.5 text-slate-800 font-extrabold text-sm">
-                          <Users className="w-4 h-4 text-[#3b38e4]" />
+                        <div className="flex items-center gap-1.5 text-white font-extrabold text-sm">
+                          <Users className="w-4 h-4 text-primary-400" />
                           <span>{req.laboursNeeded} Labours</span>
                         </div>
                       </div>
 
                       <div>
-                        <span className="text-[11px] text-slate-400 font-bold block mb-0.5">
+                        <span className="text-[11px] text-white/50 font-bold block mb-0.5">
                           Daily Wage
                         </span>
-                        <div className="flex items-center gap-1 text-slate-800 font-extrabold text-sm">
-                          <span className="text-emerald-600">₹{req.wagePerDay}</span>
-                          <span className="text-[10px] text-slate-400 font-normal">
+                        <div className="flex items-center gap-1 text-white font-extrabold text-sm">
+                          <span className="text-emerald-300">₹{req.wagePerDay}</span>
+                          <span className="text-[10px] text-white/50 font-normal">
                             /{req.wageUnit || "day"}
                           </span>
                         </div>
                       </div>
 
                       <div className="col-span-2 sm:col-span-1">
-                        <span className="text-[11px] text-slate-400 font-bold block mb-0.5">
+                        <span className="text-[11px] text-white/50 font-bold block mb-0.5">
                           Start & Duration
                         </span>
-                        <div className="flex items-center gap-1 text-slate-800 font-bold text-xs truncate">
-                          <Calendar className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                        <div className="flex items-center gap-1 text-white/90 font-bold text-xs truncate">
+                          <Calendar className="w-3.5 h-3.5 text-primary-400 shrink-0" />
                           <span>{formattedDate}</span>
-                          <span className="text-slate-400 font-medium">
+                          <span className="text-white/50 font-medium">
                             ({req.durationDays}d)
                           </span>
                         </div>
@@ -533,8 +532,8 @@ const FarmerLabourRequirements = ({ user }) => {
 
                     {/* Farm Location */}
                     {req.location && (
-                      <div className="flex items-start gap-1.5 text-xs text-slate-600 font-medium">
-                        <MapPin className="w-3.5 h-3.5 text-[#3b38e4] mt-0.5 shrink-0" />
+                      <div className="flex items-start gap-1.5 text-xs text-white/75 font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-primary-400 mt-0.5 shrink-0" />
                         <span className="leading-snug">
                           {[
                             req.location.village,
@@ -545,7 +544,7 @@ const FarmerLabourRequirements = ({ user }) => {
                             .filter(Boolean)
                             .join(", ") || "Location specified on contact"}
                           {req.location.landmark && (
-                            <span className="text-slate-400 block text-[11px]">
+                            <span className="text-white/50 block text-[11px]">
                               Landmark: {req.location.landmark}
                             </span>
                           )}
@@ -555,31 +554,29 @@ const FarmerLabourRequirements = ({ user }) => {
 
                     {/* Description Notes */}
                     {req.description && (
-                      <p className="text-xs text-slate-500 bg-white p-3 rounded-xl border border-slate-200/70 leading-relaxed font-normal">
+                      <p className="text-xs text-white/80 bg-white/5 p-3 rounded-xl border border-white/10 leading-relaxed font-normal">
                         {req.description}
                       </p>
                     )}
                   </div>
 
                   {/* Footer / Actions */}
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <span className="text-[11px] text-slate-400 font-medium">
+                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-white/50 font-medium">
                       {req.createdAt
                         ? `Posted ${new Date(req.createdAt).toLocaleDateString("en-IN")}`
                         : ""}
                     </span>
 
-                    {/* Actions if Owner */}
                     {isOwner ? (
                       <div className="flex items-center gap-2">
-                        {/* Toggle Status Button */}
                         <button
                           type="button"
                           onClick={() => handleStatusToggle(req._id, req.status)}
-                          className={`text-xs px-3 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5 border shadow-sm ${
+                          className={`text-xs px-3 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5 border shadow-sm cursor-pointer ${
                             isActive
-                              ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border-emerald-200"
-                              : "bg-indigo-50 text-[#3b38e4] hover:bg-indigo-100 border-indigo-200"
+                              ? "bg-primary-500/20 text-primary-300 hover:bg-primary-500/30 border-primary-400/30"
+                              : "bg-white/10 text-white hover:bg-white/20 border-white/20"
                           }`}
                           title={isActive ? "Mark work as finished" : "Re-open requirement"}
                         >
@@ -587,32 +584,29 @@ const FarmerLabourRequirements = ({ user }) => {
                           <span>{isActive ? "Mark Done" : "Reopen"}</span>
                         </button>
 
-                        {/* Edit Button */}
                         <button
                           type="button"
                           onClick={() => handleOpenEditModal(req)}
-                          className="p-1.5 rounded-xl text-slate-600 hover:text-[#3b38e4] hover:bg-indigo-50 border border-slate-200 transition"
+                          className="p-1.5 rounded-xl text-white/70 hover:text-primary-300 hover:bg-white/10 border border-white/15 transition cursor-pointer"
                           title="Edit requirement"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
 
-                        {/* Delete Button */}
                         <button
                           type="button"
                           onClick={() => handleDelete(req._id)}
-                          className="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition"
+                          className="p-1.5 rounded-xl text-white/60 hover:text-red-300 hover:bg-red-500/15 border border-white/15 transition cursor-pointer"
                           title="Delete requirement"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     ) : (
-                      /* Contact Button for Labours or other users viewing */
                       farmerObj.mobile && (
                         <a
                           href={`tel:${farmerObj.mobile}`}
-                          className="text-xs font-bold bg-[#3b38e4] hover:bg-[#302dc4] text-white px-4 py-2 rounded-xl transition shadow-md shadow-[#3b38e4]/20 flex items-center gap-1.5"
+                          className="text-xs font-bold bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white px-4 py-2 rounded-xl transition shadow-md flex items-center gap-1.5"
                         >
                           <Phone className="w-3.5 h-3.5" />
                           <span>Call {farmerObj.mobile}</span>

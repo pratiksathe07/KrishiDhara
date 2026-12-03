@@ -195,18 +195,18 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#3b38e4] via-[#4338ca] to-[#6366f1] p-6 sm:p-7 text-white shadow-xl shadow-[#3b38e4]/20 border border-indigo-400/20"
+          className="relative overflow-hidden rounded-3xl backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-teal-900/60 p-6 sm:p-7 text-white shadow-xl border border-emerald-400/25"
         >
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold uppercase tracking-wider mb-2">
-                <Store className="w-3.5 h-3.5 text-yellow-300" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-bold uppercase tracking-wider mb-2 border border-white/15">
+                <Store className="w-3.5 h-3.5 text-primary-300" />
                 <span>Dealer Buying Feed</span>
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">
                 Dealers Buying Crops Near You
               </h1>
-              <p className="text-indigo-100 text-xs sm:text-sm font-medium">
+              <p className="text-emerald-100/90 text-xs sm:text-sm font-medium">
                 Verified dealers posting active crop purchase requirements. Connect directly to sell your harvest at the best price.
               </p>
             </div>
@@ -214,22 +214,22 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center justify-center shrink-0 self-start sm:self-auto"
+              className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center justify-center shrink-0 self-start sm:self-auto cursor-pointer"
               title="Refresh posts"
             >
-              <RefreshCw className={`w-5 h-5 ${refreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`w-5 h-5 text-primary-300 ${refreshing ? "animate-spin" : ""}`} />
             </button>
           </div>
         </motion.div>
       )}
 
       {/* ── Area Selection & Search Filters ── */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-3">
-        {/* Area Selection Row (Highlighted prominently as requested) */}
-        <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100 text-xs">
+      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-4 shadow-xl space-y-3 text-white">
+        {/* Area Selection Row */}
+        <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-white/10 text-xs">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-bold text-slate-700 flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#3b38e4]" />
+            <span className="font-bold text-white/85 flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-primary-400" />
               <span>Area Filter:</span>
             </span>
 
@@ -244,10 +244,10 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                     setCustomArea("");
                   }
                 }}
-                className={`px-3 py-1.5 rounded-xl font-bold transition flex items-center gap-1 border ${
+                className={`px-3 py-1.5 rounded-xl font-bold transition flex items-center gap-1 border cursor-pointer ${
                   nearMeOnly
-                    ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                    : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                    ? "bg-primary-600 text-white border-primary-400 shadow-sm"
+                    : "bg-white/10 hover:bg-white/20 text-white/85 border-white/15"
                 }`}
               >
                 <Navigation className="w-3 h-3" />
@@ -264,15 +264,15 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                   setNearMeOnly(false);
                   setCustomArea("");
                 }}
-                className="bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-800 font-bold focus:outline-none focus:border-[#3b38e4] appearance-none pr-7 cursor-pointer"
+                className="bg-black/50 hover:bg-black/65 px-3 py-1.5 rounded-xl border border-white/20 text-white font-bold focus:outline-none focus:border-primary-400 appearance-none pr-7 cursor-pointer"
               >
                 {POPULAR_AREAS.map((area) => (
-                  <option key={area} value={area}>
+                  <option key={area} value={area} className="bg-[#102015] text-white">
                     {area}
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-3 h-3 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
+              <ChevronDown className="w-3 h-3 text-white/60 absolute right-2.5 top-2.5 pointer-events-none" />
             </div>
 
             {/* Or custom area input */}
@@ -285,24 +285,24 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                 setAreaFilter("All Areas");
                 setNearMeOnly(false);
               }}
-              className="px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-200 text-slate-800 placeholder-slate-400 font-medium focus:outline-none focus:border-[#3b38e4] w-48 text-xs"
+              className="px-3 py-1.5 bg-white/10 rounded-xl border border-white/20 text-white placeholder-white/45 font-medium focus:outline-none focus:border-primary-400 w-48 text-xs"
             />
           </div>
 
-          <span className="text-[11px] font-bold text-slate-400">
+          <span className="text-[11px] font-bold text-white/60">
             {filteredRequirements.length} posts found
           </span>
         </div>
 
         {/* Search Input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+          <Search className="w-4 h-4 text-white/45 absolute left-3.5 top-3 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by crop, dealer name, market yard, or notes..."
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] focus:bg-white transition"
+            className="w-full pl-10 pr-4 py-2 bg-white/10 rounded-xl border border-white/20 text-xs sm:text-sm text-white placeholder-white/45 font-medium focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 transition"
           />
         </div>
 
@@ -312,10 +312,10 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
             <button
               key={cr}
               onClick={() => setSelectedCrop(cr)}
-              className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition border ${
+              className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition border cursor-pointer ${
                 selectedCrop === cr
-                  ? "bg-[#3b38e4] text-white border-[#3b38e4] shadow-sm shadow-[#3b38e4]/20"
-                  : "bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200"
+                  ? "bg-emerald-100 text-emerald-900 border-emerald-300 shadow-sm"
+                  : "bg-white/10 text-white/80 hover:bg-white/20 border-white/15"
               }`}
             >
               {cr}
@@ -326,19 +326,19 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
 
       {/* ── Social Feed of Dealer Posts ── */}
       {loading ? (
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-10 text-center shadow-sm">
-          <RefreshCw className="w-7 h-7 text-[#3b38e4] animate-spin mx-auto mb-2" />
-          <p className="text-slate-500 text-xs font-bold">Loading dealer posts...</p>
+        <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-10 text-center shadow-xl">
+          <RefreshCw className="w-7 h-7 text-primary-400 animate-spin mx-auto mb-2" />
+          <p className="text-white/65 text-xs font-bold">Loading dealer posts...</p>
         </div>
       ) : filteredRequirements.length === 0 ? (
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-12 text-center shadow-sm">
-          <div className="h-14 w-14 bg-indigo-50 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
+        <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-12 text-center shadow-xl">
+          <div className="h-14 w-14 bg-white/10 border border-white/15 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
             🏪
           </div>
-          <h3 className="text-slate-900 font-extrabold text-base mb-1">
+          <h3 className="text-white font-extrabold text-base mb-1">
             No dealer buying posts found
           </h3>
-          <p className="text-slate-500 text-xs max-w-sm mx-auto mb-4">
+          <p className="text-white/60 text-xs max-w-sm mx-auto mb-4">
             {nearMeOnly || customArea || areaFilter !== "All Areas"
               ? "No requirements found for the selected area. Try resetting the area filter to 'All Areas'."
               : "Dealers frequently post new purchase requirements. Check back soon or try searching for another crop."}
@@ -351,7 +351,7 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                 setCustomArea("");
                 setSelectedCrop("All");
               }}
-              className="text-xs font-bold text-[#3b38e4] bg-indigo-50 px-3.5 py-1.5 rounded-xl border border-indigo-200 hover:bg-indigo-100"
+              className="text-xs font-bold text-primary-300 bg-primary-500/20 px-3.5 py-1.5 rounded-xl border border-primary-400/30 hover:bg-primary-500/30 cursor-pointer"
             >
               Reset Area & Show All Posts
             </button>
@@ -373,18 +373,18 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
-                  className={`bg-white border rounded-3xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group ${
+                  className={`backdrop-blur-xl bg-black/35 border rounded-3xl p-5 shadow-xl hover:bg-black/45 transition-all flex flex-col justify-between group text-white ${
                     isNear
-                      ? "border-[#3b38e4]/40 bg-gradient-to-b from-indigo-50/20 to-white"
-                      : "border-slate-200/90"
+                      ? "border-primary-400/50"
+                      : "border-white/15 hover:border-white/25"
                   }`}
                 >
                   <div className="space-y-3.5">
                     {/* Header: Dealer Info, Location, Proximity Badge */}
                     <div className="flex items-start justify-between gap-3 mb-1">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#3b38e4] to-[#6366f1] p-0.5 shrink-0 shadow-sm">
-                          <div className="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-[#3b38e4] text-xs overflow-hidden">
+                        <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-primary-500 to-emerald-600 p-0.5 shrink-0 shadow-sm">
+                          <div className="w-full h-full bg-[#102015] rounded-full flex items-center justify-center font-bold text-primary-300 text-xs overflow-hidden">
                             {dealer.profilePicture ? (
                               <img
                                 src={dealer.profilePicture}
@@ -399,20 +399,20 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <h4 className="font-extrabold text-slate-900 text-sm truncate">
+                            <h4 className="font-extrabold text-white text-sm truncate">
                               {dealerName}
                             </h4>
-                            <span className="text-[10px] bg-indigo-50 text-[#3b38e4] font-bold px-1.5 py-0.2 rounded border border-indigo-200/60">
+                            <span className="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded-full border border-emerald-300">
                               Dealer
                             </span>
-                            <span className="text-xs text-slate-400 font-medium">
+                            <span className="text-xs text-white/50 font-medium">
                               • {formatTimeAgo(req.createdAt)}
                             </span>
                           </div>
 
                           {(req.deliveryLocation || dealer.address) && (
-                            <p className="text-xs text-slate-500 font-medium flex items-center gap-1 truncate mt-0.5">
-                              <MapPin className="w-3 h-3 text-[#3b38e4] shrink-0" />
+                            <p className="text-xs text-white/65 font-medium flex items-center gap-1 truncate mt-0.5">
+                              <MapPin className="w-3 h-3 text-primary-400 shrink-0" />
                               <span>{req.deliveryLocation || dealer.address}</span>
                             </p>
                           )}
@@ -422,12 +422,12 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                       {/* Area Match Badge */}
                       <div className="flex items-center gap-1 shrink-0">
                         {isNear && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm">
-                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                            Near Your Area
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-500/20 text-primary-300 border border-primary-400/30 shadow-sm">
+                            <CheckCircle2 className="w-3 h-3 text-primary-400" />
+                            Near You
                           </span>
                         )}
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
                           Buying
                         </span>
                       </div>
@@ -435,28 +435,28 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
 
                     {/* Dealer Note / Post Message */}
                     {req.notes && (
-                      <p className="text-slate-800 text-sm leading-relaxed whitespace-pre-line font-medium bg-slate-50/60 p-2.5 rounded-xl border border-slate-100">
+                      <p className="text-white/90 text-sm leading-relaxed whitespace-pre-line font-normal bg-white/5 p-2.5 rounded-xl border border-white/10">
                         {req.notes}
                       </p>
                     )}
 
                     {/* Spec Box */}
-                    <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                       <div>
-                        <span className="text-[10px] font-bold text-slate-400 block mb-0.5">
+                        <span className="text-[10px] font-bold text-white/50 block mb-0.5">
                           Crop Needed
                         </span>
-                        <span className="font-extrabold text-[#3b38e4] text-sm">
+                        <span className="font-extrabold text-primary-300 text-sm">
                           🌾 {req.crop}
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-[10px] font-bold text-slate-400 block mb-0.5">
+                        <span className="text-[10px] font-bold text-white/50 block mb-0.5">
                           Quantity
                         </span>
-                        <span className="font-extrabold text-slate-900 flex items-center gap-1">
-                          <Package className="w-3.5 h-3.5 text-[#3b38e4]" />
+                        <span className="font-extrabold text-white flex items-center gap-1">
+                          <Package className="w-3.5 h-3.5 text-primary-400" />
                           <span>
                             {req.quantity} {req.quantityUnit}
                           </span>
@@ -464,12 +464,12 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                       </div>
 
                       <div className="col-span-2 sm:col-span-1">
-                        <span className="text-[10px] font-bold text-slate-400 block mb-0.5">
+                        <span className="text-[10px] font-bold text-white/50 block mb-0.5">
                           Buying Price
                         </span>
-                        <span className="font-black text-emerald-600 text-sm">
+                        <span className="font-black text-emerald-300 text-sm">
                           ₹{req.expectedPrice}{" "}
-                          <span className="text-[10px] text-slate-400 font-normal">
+                          <span className="text-[10px] text-white/50 font-normal">
                             /{req.priceUnit}
                           </span>
                         </span>
@@ -478,15 +478,15 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
 
                     {/* Extra specs */}
                     {(req.qualityGrade || req.deliveryLocation) && (
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 font-medium">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-white/70 font-medium">
                         {req.qualityGrade && (
-                          <span className="bg-slate-100 px-2.5 py-1 rounded-lg">
-                            🏷️ Grade: <strong className="text-slate-700">{req.qualityGrade}</strong>
+                          <span className="bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg">
+                            🏷️ Grade: <strong className="text-white">{req.qualityGrade}</strong>
                           </span>
                         )}
                         {req.deliveryLocation && (
-                          <span className="bg-slate-100 px-2.5 py-1 rounded-lg">
-                            📍 Delivery: <strong className="text-slate-700">{req.deliveryLocation}</strong>
+                          <span className="bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg">
+                            📍 Delivery: <strong className="text-white">{req.deliveryLocation}</strong>
                           </span>
                         )}
                       </div>
@@ -494,11 +494,11 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                   </div>
 
                   {/* Actions: Call Dealer + Inquire */}
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => handleOpenContact(req)}
-                      className="text-xs font-bold text-[#3b38e4] hover:underline"
+                      className="text-xs font-bold text-primary-300 hover:underline cursor-pointer"
                     >
                       View Details
                     </button>
@@ -506,7 +506,7 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                     {dealer.mobile ? (
                       <a
                         href={`tel:${dealer.mobile}`}
-                        className="px-5 py-2.5 rounded-full bg-[#3b38e4] hover:bg-[#302dc4] text-white font-extrabold text-xs shadow-md shadow-[#3b38e4]/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-bold text-xs shadow-md shadow-primary-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>Call Dealer ({dealer.mobile})</span>
@@ -515,7 +515,7 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                       <button
                         type="button"
                         onClick={() => handleOpenContact(req)}
-                        className="px-4 py-2 rounded-xl bg-[#3b38e4] text-white text-xs font-bold"
+                        className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-bold cursor-pointer"
                       >
                         Contact
                       </button>

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "../context/AuthContext";
 import { uploadProfilePicture, deleteProfilePicture } from "../services/userService";
 import { Camera, Upload, Trash2, X, Loader2, Check } from "lucide-react";
@@ -213,16 +214,16 @@ const ProfileAvatar = () => {
       </button>
 
       {/* ── Upload Modal ── */}
-      {isOpen && (
+      {isOpen && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={handleClose}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
         >
           <div
-            className="relative w-full max-w-md backdrop-blur-xl bg-gray-900/95 border border-white/20 rounded-2xl shadow-2xl p-6 text-white overflow-hidden"
+            className="relative w-full max-w-md backdrop-blur-2xl bg-[#0e1d13]/95 border border-white/20 rounded-3xl shadow-2xl p-6 text-white overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -360,7 +361,8 @@ const ProfileAvatar = () => {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

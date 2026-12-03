@@ -17,7 +17,7 @@ const Input = forwardRef(function Input(
       )}
       <div className="relative">
         {prefix && (
-          <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none z-10 text-gray-700 font-bold text-sm">
+          <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none z-10 text-white/80 font-bold text-sm">
             {prefix}
           </div>
         )}

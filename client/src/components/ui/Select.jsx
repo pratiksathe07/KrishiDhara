@@ -21,11 +21,11 @@ const Select = forwardRef(function Select(
         className={`input-field appearance-none cursor-pointer ${error ? "error" : ""} ${className}`}
         {...props}
       >
-        <option value="" disabled>
+        <option value="" disabled className="bg-[#102015] text-white/60">
           {placeholder}
         </option>
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
+          <option key={opt.value} value={opt.value} className="bg-[#102015] text-white">
             {opt.label}
           </option>
         ))}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { complaintService } from "../../services/complaintService";
 import {
   AlertCircle,
@@ -186,54 +187,55 @@ const ReportsComplaints = () => {
       title: "Total Reports & Complaints",
       value: stats.total,
       icon: AlertCircle,
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-      border: "border-purple-200",
+      color: "text-purple-400",
+      bg: "bg-purple-500/15",
+      border: "border-purple-400/25",
     },
     {
       title: "Open Issues",
       value: stats.open,
       icon: Clock,
-      color: "text-amber-600",
-      bg: "bg-amber-50",
-      border: "border-amber-200",
+      color: "text-amber-400",
+      bg: "bg-amber-500/15",
+      border: "border-amber-400/25",
     },
     {
       title: "Under Review",
       value: stats.inReview,
       icon: Activity,
-      color: "text-[#3b38e4]",
-      bg: "bg-indigo-50",
-      border: "border-indigo-200",
+      color: "text-blue-400",
+      bg: "bg-blue-500/15",
+      border: "border-blue-400/25",
     },
     {
       title: "Resolved",
       value: stats.resolved,
       icon: CheckCircle,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
-      border: "border-emerald-200",
+      color: "text-primary-400",
+      bg: "bg-primary-500/15",
+      border: "border-primary-400/25",
     },
   ];
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 text-slate-800">
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 text-white">
       {/* Top Heading & Refresh */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Reports & Complaints Management</h2>
-          <p className="text-sm text-slate-500 font-medium">
+          <h2 className="text-2xl font-extrabold tracking-tight text-white">Reports & Complaints Management</h2>
+          <p className="text-sm text-white/65 font-normal">
             Review, investigate, and resolve user issues and marketplace disputes.
           </p>
         </div>
         <button
+          type="button"
           onClick={() => {
             fetchStats();
             fetchComplaints();
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-xl text-sm font-semibold text-slate-700 shadow-sm transition-all self-start sm:self-auto"
+          className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-sm font-semibold text-white shadow-sm transition-all self-start sm:self-auto cursor-pointer"
         >
-          <RefreshCw size={16} className={isLoadingList ? "animate-spin text-[#3b38e4]" : ""} />
+          <RefreshCw size={16} className={isLoadingList ? "animate-spin text-primary-400" : "text-primary-400"} />
           Refresh Data
         </button>
       </div>
@@ -243,16 +245,16 @@ const ReportsComplaints = () => {
         {statCards.map((stat, idx) => (
           <div
             key={idx}
-            className="bg-white border border-slate-200/90 rounded-2xl p-6 flex items-center gap-5 hover:border-[#3b38e4]/50 hover:shadow-md transition-all shadow-sm"
+            className="backdrop-blur-xl bg-black/40 border border-white/15 rounded-2xl p-6 flex items-center gap-5 hover:border-primary-400/40 hover:bg-black/50 transition-all shadow-xl"
           >
             <div className={`h-14 w-14 rounded-xl ${stat.bg} ${stat.border} border flex items-center justify-center ${stat.color} shrink-0`}>
               <stat.icon size={26} />
             </div>
             <div>
-              <p className="text-slate-500 text-xs uppercase tracking-wider font-bold mb-1">
+              <p className="text-white/60 text-xs uppercase tracking-wider font-bold mb-1">
                 {stat.title}
               </p>
-              <p className="text-3xl font-extrabold text-slate-900">
+              <p className="text-3xl font-extrabold text-white">
                 {isLoadingStats ? "..." : stat.value}
               </p>
             </div>
@@ -261,14 +263,14 @@ const ReportsComplaints = () => {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 mb-6 shadow-sm flex flex-col lg:flex-row gap-4 items-center justify-between">
+      <div className="backdrop-blur-xl bg-black/40 border border-white/15 rounded-2xl p-4 mb-6 shadow-xl flex flex-col lg:flex-row gap-4 items-center justify-between">
         {/* Search */}
         <div className="relative w-full lg:w-96">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/45" size={18} />
           <input
             type="text"
             placeholder="Search by subject..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] transition-colors"
+            className="w-full bg-white/10 border border-white/20 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-primary-400/40 focus:border-primary-400 transition-colors"
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
           />
@@ -279,55 +281,55 @@ const ReportsComplaints = () => {
           {/* Status Filter */}
           <div className="relative flex-1 sm:flex-none">
             <select
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] appearance-none pr-9 cursor-pointer font-medium"
+              className="w-full bg-black/50 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary-400 appearance-none pr-9 cursor-pointer font-medium"
               value={filters.status}
               onChange={(e) => setFilters({ ...filters, status: e.target.value })}
             >
-              <option value="all">All Statuses</option>
-              <option value="open">Open</option>
-              <option value="in_review">In Review</option>
-              <option value="resolved">Resolved</option>
-              <option value="rejected">Rejected</option>
+              <option value="all" className="bg-[#102015] text-white">All Statuses</option>
+              <option value="open" className="bg-[#102015] text-white">Open</option>
+              <option value="in_review" className="bg-[#102015] text-white">In Review</option>
+              <option value="resolved" className="bg-[#102015] text-white">Resolved</option>
+              <option value="rejected" className="bg-[#102015] text-white">Rejected</option>
             </select>
-            <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 pointer-events-none" />
           </div>
 
           {/* Type Filter */}
           <div className="relative flex-1 sm:flex-none">
             <select
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] appearance-none pr-9 cursor-pointer font-medium"
+              className="w-full bg-black/50 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary-400 appearance-none pr-9 cursor-pointer font-medium"
               value={filters.type}
               onChange={(e) => setFilters({ ...filters, type: e.target.value })}
             >
-              <option value="all">All Types</option>
-              <option value="complaint">Complaint</option>
-              <option value="report">Report</option>
+              <option value="all" className="bg-[#102015] text-white">All Types</option>
+              <option value="complaint" className="bg-[#102015] text-white">Complaint</option>
+              <option value="report" className="bg-[#102015] text-white">Report</option>
             </select>
-            <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 pointer-events-none" />
           </div>
 
           {/* Priority Filter */}
           <div className="relative flex-1 sm:flex-none">
             <select
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] appearance-none pr-9 cursor-pointer font-medium"
+              className="w-full bg-black/50 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary-400 appearance-none pr-9 cursor-pointer font-medium"
               value={filters.priority}
               onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
             >
-              <option value="all">All Priorities</option>
-              <option value="high">High Priority</option>
-              <option value="medium">Medium Priority</option>
-              <option value="low">Low Priority</option>
+              <option value="all" className="bg-[#102015] text-white">All Priorities</option>
+              <option value="high" className="bg-[#102015] text-white">High Priority</option>
+              <option value="medium" className="bg-[#102015] text-white">Medium Priority</option>
+              <option value="low" className="bg-[#102015] text-white">Low Priority</option>
             </select>
-            <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* Complaints Table */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm">
+      <div className="backdrop-blur-xl bg-black/40 border border-white/15 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200 font-bold tracking-wider">
+            <thead className="text-xs text-white/60 uppercase bg-black/35 border-b border-white/10 font-bold tracking-wider">
               <tr>
                 <th className="px-6 py-4 font-bold">Subject & Category</th>
                 <th className="px-6 py-4 font-bold">Raised By</th>
@@ -339,23 +341,23 @@ const ReportsComplaints = () => {
                 <th className="px-6 py-4 text-right font-bold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/10">
               {isLoadingList ? (
                 <tr>
-                  <td colSpan="8" className="px-6 py-12 text-center text-slate-500">
-                    <RefreshCw className="mx-auto animate-spin mb-3 text-[#3b38e4]" size={28} />
+                  <td colSpan="8" className="px-6 py-12 text-center text-white/65">
+                    <RefreshCw className="mx-auto animate-spin mb-3 text-primary-400" size={28} />
                     <p className="font-semibold">Loading complaints and reports...</p>
                   </td>
                 </tr>
               ) : complaints.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="px-6 py-16 text-center text-slate-500">
+                  <td colSpan="8" className="px-6 py-16 text-center text-white/60">
                     <div className="max-w-md mx-auto flex flex-col items-center">
-                      <div className="h-16 w-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4 text-slate-400 border border-slate-200">
+                      <div className="h-16 w-16 rounded-2xl bg-white/10 flex items-center justify-center mb-4 text-white/50 border border-white/15">
                         <FileText size={32} />
                       </div>
-                      <p className="text-base font-bold text-slate-900 mb-1">No reports or complaints found</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-base font-bold text-white mb-1">No reports or complaints found</p>
+                      <p className="text-xs text-white/55">
                         There are currently no records matching your selected filter criteria.
                       </p>
                     </div>
@@ -365,15 +367,15 @@ const ReportsComplaints = () => {
                 complaints.map((item) => (
                   <tr
                     key={item._id}
-                    className="hover:bg-slate-50/80 transition-colors group"
+                    className="hover:bg-white/5 transition-colors group"
                   >
                     {/* Subject & Category */}
                     <td className="px-6 py-4">
                       <div className="max-w-xs">
-                        <p className="font-bold text-slate-900 truncate group-hover:text-[#3b38e4] transition-colors">
+                        <p className="font-bold text-white truncate group-hover:text-primary-300 transition-colors">
                           {item.subject}
                         </p>
-                        <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                        <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/75 border border-white/15">
                           {categoryLabels[item.category] || item.category}
                         </span>
                       </div>
@@ -384,22 +386,22 @@ const ReportsComplaints = () => {
                       {item.raisedBy ? (
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-slate-900">
+                            <span className="font-bold text-white">
                               {item.raisedBy.firstName} {item.raisedBy.lastName}
                             </span>
                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border
-                              ${item.raisedBy.role === "farmer" ? "bg-blue-50 text-blue-700 border-blue-200" :
-                                item.raisedBy.role === "labour" ? "bg-amber-50 text-amber-700 border-amber-200" :
-                                item.raisedBy.role === "dealer" ? "bg-indigo-50 text-[#3b38e4] border-indigo-200" :
-                                "bg-purple-50 text-purple-700 border-purple-200"}`}
+                              ${item.raisedBy.role === "farmer" ? "bg-blue-500/15 text-blue-300 border-blue-400/30" :
+                                item.raisedBy.role === "labour" ? "bg-amber-500/15 text-amber-300 border-amber-400/30" :
+                                item.raisedBy.role === "dealer" ? "bg-purple-500/15 text-purple-300 border-purple-400/30" :
+                                "bg-white/10 text-white/80 border-white/20"}`}
                             >
                               {item.raisedBy.role}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500 mt-0.5">{item.raisedBy.mobile || "No phone"}</p>
+                          <p className="text-xs text-white/55 mt-0.5">{item.raisedBy.mobile || "No phone"}</p>
                         </div>
                       ) : (
-                        <span className="text-slate-400 text-xs italic">Unknown User</span>
+                        <span className="text-white/40 text-xs italic">Unknown User</span>
                       )}
                     </td>
 
@@ -408,17 +410,17 @@ const ReportsComplaints = () => {
                       {item.againstUser ? (
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-slate-800">
+                            <span className="font-bold text-white/90">
                               {item.againstUser.firstName} {item.againstUser.lastName}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-white/75 border border-white/15">
                               {item.againstUser.role}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500 mt-0.5">{item.againstUser.mobile || ""}</p>
+                          <p className="text-xs text-white/55 mt-0.5">{item.againstUser.mobile || ""}</p>
                         </div>
                       ) : (
-                        <span className="text-slate-400 text-xs">General / Platform</span>
+                        <span className="text-white/45 text-xs">General / Platform</span>
                       )}
                     </td>
 
@@ -426,8 +428,8 @@ const ReportsComplaints = () => {
                     <td className="px-6 py-4">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border
                         ${item.type === "complaint"
-                          ? "bg-amber-50 text-amber-700 border-amber-200"
-                          : "bg-indigo-50 text-[#3b38e4] border-indigo-200"}`}
+                          ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
+                          : "bg-blue-500/15 text-blue-300 border-blue-400/30"}`}
                       >
                         {item.type}
                       </span>
@@ -437,10 +439,10 @@ const ReportsComplaints = () => {
                     <td className="px-6 py-4">
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold capitalize border
                         ${item.priority === "high"
-                          ? "bg-rose-50 text-rose-700 border-rose-200"
+                          ? "bg-red-500/15 text-red-300 border-red-400/30"
                           : item.priority === "medium"
-                          ? "bg-amber-50 text-amber-700 border-amber-200"
-                          : "bg-slate-100 text-slate-700 border-slate-200"}`}
+                          ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
+                          : "bg-white/10 text-white/80 border-white/20"}`}
                       >
                         {item.priority}
                       </span>
@@ -450,12 +452,12 @@ const ReportsComplaints = () => {
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold capitalize border
                         ${item.status === "open"
-                          ? "bg-amber-50 text-amber-700 border-amber-200"
+                          ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
                           : item.status === "in_review"
-                          ? "bg-blue-50 text-blue-700 border-blue-200"
+                          ? "bg-blue-500/15 text-blue-300 border-blue-400/30"
                           : item.status === "resolved"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : "bg-rose-50 text-rose-700 border-rose-200"}`}
+                          ? "bg-primary-500/15 text-primary-300 border-primary-400/30"
+                          : "bg-red-500/15 text-red-300 border-red-400/30"}`}
                       >
                         {item.status === "resolved" ? (
                           <CheckCircle size={12} />
@@ -471,7 +473,7 @@ const ReportsComplaints = () => {
                     </td>
 
                     {/* Date */}
-                    <td className="px-6 py-4 text-xs text-slate-500 whitespace-nowrap font-medium">
+                    <td className="px-6 py-4 text-xs text-white/60 whitespace-nowrap font-medium">
                       {new Date(item.createdAt).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "short",
@@ -483,16 +485,18 @@ const ReportsComplaints = () => {
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button
+                          type="button"
                           onClick={() => handleOpenModal(item)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 transition-all shadow-sm"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-lg text-xs font-bold text-white transition-all shadow-sm cursor-pointer"
                           title="View Details"
                         >
                           <Eye size={14} />
                           View
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleOpenDeleteModal(item)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-lg text-xs font-bold transition-all shadow-sm"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-400/30 rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer"
                           title="Delete Complaint"
                         >
                           <Trash2 size={14} />
@@ -509,31 +513,32 @@ const ReportsComplaints = () => {
       </div>
 
       {/* Details & Action Modal */}
-      {selectedComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-white border border-slate-200/90 rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto relative text-slate-800">
+      {selectedComplaint && createPortal(
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-[9999] animate-in fade-in duration-200">
+          <div className="bg-[#0e1d13]/95 backdrop-blur-2xl border border-white/20 rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto relative text-white">
             {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-slate-100">
+            <div className="flex items-start justify-between pb-4 border-b border-white/10">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border
                     ${selectedComplaint.type === "complaint"
-                      ? "bg-amber-50 text-amber-700 border-amber-200"
-                      : "bg-indigo-50 text-[#3b38e4] border-indigo-200"}`}
+                      ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
+                      : "bg-blue-500/15 text-blue-300 border-blue-400/30"}`}
                   >
                     {selectedComplaint.type}
                   </span>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-white/45 font-mono">
                     ID: {selectedComplaint._id}
                   </span>
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-900">
+                <h3 className="text-xl font-extrabold text-white">
                   {selectedComplaint.subject}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={handleCloseModal}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors"
+                className="text-white/55 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -542,16 +547,16 @@ const ReportsComplaints = () => {
             {/* Modal Body */}
             <div className="py-5 space-y-6">
               {/* Category & Timestamps Info */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/60 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-white/5 p-4 rounded-xl border border-white/10 text-xs">
                 <div>
-                  <p className="text-slate-500 mb-1 font-semibold">Category</p>
-                  <p className="font-bold text-slate-900">
+                  <p className="text-white/55 mb-1 font-semibold">Category</p>
+                  <p className="font-bold text-white">
                     {categoryLabels[selectedComplaint.category] || selectedComplaint.category}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500 mb-1 font-semibold">Date Raised</p>
-                  <p className="font-bold text-slate-900">
+                  <p className="text-white/55 mb-1 font-semibold">Date Raised</p>
+                  <p className="font-bold text-white">
                     {new Date(selectedComplaint.createdAt).toLocaleString("en-IN", {
                       day: "numeric",
                       month: "short",
@@ -562,8 +567,8 @@ const ReportsComplaints = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500 mb-1 font-semibold">Resolution Date</p>
-                  <p className="font-bold text-slate-900">
+                  <p className="text-white/55 mb-1 font-semibold">Resolution Date</p>
+                  <p className="font-bold text-white">
                     {selectedComplaint.resolvedAt
                       ? new Date(selectedComplaint.resolvedAt).toLocaleDateString("en-IN", {
                           day: "numeric",
@@ -577,10 +582,10 @@ const ReportsComplaints = () => {
 
               {/* Description */}
               <div>
-                <h4 className="text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">
+                <h4 className="text-xs font-bold uppercase text-white/60 tracking-wider mb-2">
                   Description
                 </h4>
-                <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-wrap font-medium">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-sm text-white/90 leading-relaxed whitespace-pre-wrap">
                   {selectedComplaint.description}
                 </div>
               </div>
@@ -588,42 +593,42 @@ const ReportsComplaints = () => {
               {/* Parties Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Raised By */}
-                <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-4">
-                  <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-primary-400">
                     <User size={14} />
                     Raised By
                   </div>
                   {selectedComplaint.raisedBy ? (
                     <div className="text-xs space-y-1">
-                      <p className="font-bold text-sm text-slate-900">
+                      <p className="font-bold text-sm text-white">
                         {selectedComplaint.raisedBy.firstName} {selectedComplaint.raisedBy.lastName}
                       </p>
-                      <p className="text-slate-600">Role: <span className="capitalize font-semibold text-slate-900">{selectedComplaint.raisedBy.role}</span></p>
-                      <p className="text-slate-600">Phone: <span className="font-semibold text-slate-900">{selectedComplaint.raisedBy.mobile}</span></p>
-                      <p className="text-slate-600 truncate">Email: <span className="font-semibold text-slate-900">{selectedComplaint.raisedBy.email}</span></p>
+                      <p className="text-white/65">Role: <span className="capitalize font-semibold text-white">{selectedComplaint.raisedBy.role}</span></p>
+                      <p className="text-white/65">Phone: <span className="font-semibold text-white">{selectedComplaint.raisedBy.mobile}</span></p>
+                      <p className="text-white/65 truncate">Email: <span className="font-semibold text-white">{selectedComplaint.raisedBy.email}</span></p>
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-400 italic">Information unavailable</p>
+                    <p className="text-xs text-white/40 italic">Information unavailable</p>
                   )}
                 </div>
 
                 {/* Against User */}
-                <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-4">
-                  <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-700">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-400">
                     <ShieldAlert size={14} />
                     Reported Against
                   </div>
                   {selectedComplaint.againstUser ? (
                     <div className="text-xs space-y-1">
-                      <p className="font-bold text-sm text-slate-900">
+                      <p className="font-bold text-sm text-white">
                         {selectedComplaint.againstUser.firstName} {selectedComplaint.againstUser.lastName}
                       </p>
-                      <p className="text-slate-600">Role: <span className="capitalize font-semibold text-slate-900">{selectedComplaint.againstUser.role}</span></p>
-                      <p className="text-slate-600">Phone: <span className="font-semibold text-slate-900">{selectedComplaint.againstUser.mobile}</span></p>
-                      <p className="text-slate-600 truncate">Email: <span className="font-semibold text-slate-900">{selectedComplaint.againstUser.email}</span></p>
+                      <p className="text-white/65">Role: <span className="capitalize font-semibold text-white">{selectedComplaint.againstUser.role}</span></p>
+                      <p className="text-white/65">Phone: <span className="font-semibold text-white">{selectedComplaint.againstUser.mobile}</span></p>
+                      <p className="text-white/65 truncate">Email: <span className="font-semibold text-white">{selectedComplaint.againstUser.email}</span></p>
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-400 pt-2">
+                    <p className="text-xs text-white/45 pt-2">
                       Platform issue or no specific individual reported.
                     </p>
                   )}
@@ -631,56 +636,56 @@ const ReportsComplaints = () => {
               </div>
 
               {/* Admin Action Form */}
-              <form onSubmit={handleSaveChanges} className="space-y-4 pt-2 border-t border-slate-100">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Save size={16} className="text-[#3b38e4]" />
+              <form onSubmit={handleSaveChanges} className="space-y-4 pt-2 border-t border-white/10">
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Save size={16} className="text-primary-400" />
                   Admin Resolution & Status Update
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Status selector */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-semibold text-white/80 mb-1.5">
                       Status
                     </label>
                     <select
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] font-medium"
+                      className="w-full bg-black/50 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary-400 font-medium cursor-pointer"
                       value={modalForm.status}
                       onChange={(e) => setModalForm({ ...modalForm, status: e.target.value })}
                     >
-                      <option value="open">Open</option>
-                      <option value="in_review">In Review</option>
-                      <option value="resolved">Resolved</option>
-                      <option value="rejected">Rejected</option>
+                      <option value="open" className="bg-[#102015] text-white">Open</option>
+                      <option value="in_review" className="bg-[#102015] text-white">In Review</option>
+                      <option value="resolved" className="bg-[#102015] text-white">Resolved</option>
+                      <option value="rejected" className="bg-[#102015] text-white">Rejected</option>
                     </select>
                   </div>
 
                   {/* Priority selector */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-semibold text-white/80 mb-1.5">
                       Priority Level
                     </label>
                     <select
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] font-medium"
+                      className="w-full bg-black/50 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary-400 font-medium cursor-pointer"
                       value={modalForm.priority}
                       onChange={(e) => setModalForm({ ...modalForm, priority: e.target.value })}
                     >
-                      <option value="low">Low</option>
-                      <option value="medium">Medium</option>
-                      <option value="high">High</option>
+                      <option value="low" className="bg-[#102015] text-white">Low</option>
+                      <option value="medium" className="bg-[#102015] text-white">Medium</option>
+                      <option value="high" className="bg-[#102015] text-white">High</option>
                     </select>
                   </div>
                 </div>
 
                 {/* Admin Note textarea */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-white/80 mb-1.5">
                     Admin Notes / Investigation Findings
                   </label>
                   <textarea
                     rows={3}
                     placeholder="Enter details on actions taken, communication with parties, or resolution terms..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3b38e4]/20 focus:border-[#3b38e4] resize-none"
+                    className="w-full bg-white/10 border border-white/20 rounded-xl p-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary-400 resize-none"
                     value={modalForm.adminNote}
                     onChange={(e) => setModalForm({ ...modalForm, adminNote: e.target.value })}
                   />
@@ -692,7 +697,7 @@ const ReportsComplaints = () => {
                     type="button"
                     onClick={() => handleOpenDeleteModal(selectedComplaint)}
                     disabled={isSaving}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-red-400/30 bg-red-500/15 hover:bg-red-500/25 text-xs font-bold text-red-300 transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <Trash2 size={14} />
                     Delete
@@ -702,14 +707,14 @@ const ReportsComplaints = () => {
                       type="button"
                       onClick={handleCloseModal}
                       disabled={isSaving}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200/80 text-sm font-semibold text-slate-700 transition-colors"
+                      className="px-4 py-2.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-sm font-semibold text-white transition-colors cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-[#3b38e4] hover:bg-[#302dc4] text-white rounded-xl text-sm font-semibold shadow-md shadow-[#3b38e4]/25 transition-all disabled:opacity-50"
+                      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white rounded-xl text-sm font-semibold shadow-lg shadow-primary-500/25 transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {isSaving && <RefreshCw size={14} className="animate-spin" />}
                       Save Changes
@@ -719,30 +724,32 @@ const ReportsComplaints = () => {
               </form>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Delete Confirmation Modal */}
-      {complaintToDelete && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-white border border-rose-200 rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-slate-800">
+      {complaintToDelete && createPortal(
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-[9999] animate-in fade-in duration-200">
+          <div className="bg-[#0e1d13]/95 backdrop-blur-2xl border border-red-400/30 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-white">
             {/* Top close button */}
             <button
+              type="button"
               onClick={handleCloseDeleteModal}
               disabled={isDeleting}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors disabled:opacity-50"
+              className="absolute top-4 right-4 text-white/55 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <X size={18} />
             </button>
 
             {/* Header with warning icon */}
             <div className="flex items-center gap-3.5 mb-4">
-              <div className="h-12 w-12 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 shrink-0">
+              <div className="h-12 w-12 rounded-xl bg-red-500/20 border border-red-400/30 flex items-center justify-center text-red-400 shrink-0">
                 <Trash2 size={24} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Delete Complaint</h3>
-                <p className="text-xs text-slate-400 font-mono">
+                <h3 className="text-lg font-bold text-white">Delete Complaint</h3>
+                <p className="text-xs text-white/45 font-mono">
                   ID: {complaintToDelete._id}
                 </p>
               </div>
@@ -750,21 +757,21 @@ const ReportsComplaints = () => {
 
             {/* Confirmation text */}
             <div className="space-y-3 mb-6">
-              <p className="text-sm text-slate-600 leading-relaxed font-medium">
+              <p className="text-sm text-white/75 leading-relaxed font-medium">
                 Are you sure you want to delete this complaint? This action cannot be undone.
               </p>
-              <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs space-y-1.5">
+              <div className="bg-white/5 border border-white/10 rounded-xl p-3.5 text-xs space-y-1.5">
                 <div>
-                  <span className="text-slate-400">Subject: </span>
-                  <span className="font-bold text-slate-900">{complaintToDelete.subject}</span>
+                  <span className="text-white/50">Subject: </span>
+                  <span className="font-bold text-white">{complaintToDelete.subject}</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-white/70">
                   <span>
-                    Category: <strong className="text-slate-900">{categoryLabels[complaintToDelete.category] || complaintToDelete.category}</strong>
+                    Category: <strong className="text-white">{categoryLabels[complaintToDelete.category] || complaintToDelete.category}</strong>
                   </span>
                   <span>•</span>
                   <span>
-                    Status: <strong className="capitalize text-slate-900">{complaintToDelete.status.replace("_", " ")}</strong>
+                    Status: <strong className="capitalize text-white">{complaintToDelete.status.replace("_", " ")}</strong>
                   </span>
                 </div>
               </div>
@@ -776,7 +783,7 @@ const ReportsComplaints = () => {
                 type="button"
                 onClick={handleCloseDeleteModal}
                 disabled={isDeleting}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200/80 text-sm font-semibold text-slate-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-sm font-semibold text-white transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -784,7 +791,7 @@ const ReportsComplaints = () => {
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold shadow-md shadow-rose-600/25 transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold shadow-md shadow-red-600/25 transition-all disabled:opacity-50 cursor-pointer"
               >
                 {isDeleting ? (
                   <>
@@ -800,7 +807,8 @@ const ReportsComplaints = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

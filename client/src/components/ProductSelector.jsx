@@ -23,12 +23,12 @@ const ProductSelector = ({ value = [], onChange, error }) => {
     <div>
       <div className="flex items-center justify-between mb-2">
         <span className="input-label mb-0">Select Products</span>
-        <span className="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-0.5 rounded-full">
+        <span className="text-xs font-semibold text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
           {value.length} selected
         </span>
       </div>
 
-      <p className="text-xs text-gray-500 mb-3">
+      <p className="text-xs text-white/60 mb-3">
         Choose the agricultural products you deal in.
       </p>
 
@@ -42,9 +42,9 @@ const ProductSelector = ({ value = [], onChange, error }) => {
         aria-label="Search products"
       />
 
-      <div className="flex flex-wrap gap-2 max-h-56 overflow-y-auto rounded-xl border border-surface-200 bg-surface-50 p-3">
+      <div className="flex flex-wrap gap-2 max-h-56 overflow-y-auto rounded-xl border border-white/15 bg-black/30 p-3">
         {filtered.length === 0 ? (
-          <p className="text-sm text-gray-400 py-2 w-full text-center">No products found.</p>
+          <p className="text-sm text-white/45 py-2 w-full text-center">No products found.</p>
         ) : (
           filtered.map((product) => (
             <button

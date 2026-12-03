@@ -14,9 +14,9 @@ import { Sprout, Tractor, HardHat, Store, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const PREMIUM_ROLES = [
-  { id: "farmer", label: "Farmer", icon: Tractor, activeBorder: "border-emerald-500", activeBg: "bg-emerald-50", iconColor: "text-emerald-500", badgeBg: "bg-emerald-500" },
-  { id: "labour", label: "Labour", icon: HardHat, activeBorder: "border-amber-500", activeBg: "bg-amber-50", iconColor: "text-amber-500", badgeBg: "bg-amber-500" },
-  { id: "dealer", label: "Dealer", icon: Store, activeBorder: "border-blue-500", activeBg: "bg-blue-50", iconColor: "text-blue-500", badgeBg: "bg-blue-500" },
+  { id: "farmer", label: "Farmer", icon: Tractor, activeBorder: "border-emerald-400", activeBg: "bg-emerald-500/20", iconColor: "text-emerald-400", badgeBg: "bg-emerald-500" },
+  { id: "labour", label: "Labour", icon: HardHat, activeBorder: "border-amber-400", activeBg: "bg-amber-500/20", iconColor: "text-amber-400", badgeBg: "bg-amber-500" },
+  { id: "dealer", label: "Dealer", icon: Store, activeBorder: "border-sky-400", activeBg: "bg-sky-500/20", iconColor: "text-sky-400", badgeBg: "bg-sky-500" },
 ];
 
 /**
@@ -73,12 +73,14 @@ const RegisterStep1 = ({ onSuccess }) => {
       <div className="auth-card">
         {/* Brand header */}
         <div className="text-center mb-6 relative z-10 flex flex-col items-center">
-          <div className="px-5 py-2.5 rounded-xl bg-[#3b38e4] hover:bg-[#302dc4] text-white font-bold text-sm shadow-md shadow-[#3b38e4]/25 hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 mx-auto mb-3 w-fit">
-            <img src="/logo.png" alt="KrishiDhara Logo" className="h-5 w-auto object-contain" />
-          </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">{t('register.title')}</h1>
-          <p className="text-xs font-bold text-slate-600 bg-white/80 backdrop-blur-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200/90 shadow-sm mt-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3b38e4]"></span>
+          <img
+            src="/logo.png"
+            alt="KrishiDhara Logo"
+            className="h-16 w-auto mx-auto object-contain mb-3 drop-shadow-xl"
+          />
+          <h1 className="text-3xl font-extrabold text-white tracking-tight drop-shadow">{t('register.title')}</h1>
+          <p className="text-xs font-bold text-primary-200 bg-black/40 backdrop-blur-md inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-white/20 shadow-sm mt-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary-400"></span>
             {t('common.appTagline')}
           </p>
         </div>
@@ -86,7 +88,7 @@ const RegisterStep1 = ({ onSuccess }) => {
         <StepIndicator currentStep={1} />
 
         <div className="auth-glass-card mt-6">
-          <h2 className="text-xl font-bold text-slate-900 mb-5 tracking-tight">{t('register.personalInfo')}</h2>
+          <h2 className="text-xl font-bold text-white mb-5 tracking-tight">{t('register.personalInfo')}</h2>
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="animate-fade-in">
             {/* First Name */}
@@ -182,8 +184,8 @@ const RegisterStep1 = ({ onSuccess }) => {
                       key={role.id}
                       className={`relative flex flex-col items-center justify-center p-4 rounded-2xl cursor-pointer border-2 transition-all duration-300 ${
                         isActive
-                          ? `${role.activeBorder} ${role.activeBg} shadow-md scale-105`
-                          : "border-slate-200 bg-slate-50/80 hover:bg-white hover:border-[#3b38e4]/40 hover:shadow-sm hover:-translate-y-0.5"
+                          ? `${role.activeBorder} ${role.activeBg} shadow-lg scale-105`
+                          : "border-white/15 bg-white/5 hover:bg-white/10 hover:border-primary-400/50 hover:-translate-y-0.5"
                       }`}
                     >
                       <input
@@ -192,8 +194,8 @@ const RegisterStep1 = ({ onSuccess }) => {
                         className="sr-only"
                         {...register("role", { required: "Please select your role." })}
                       />
-                      <Icon className={`w-8 h-8 mb-2 transition-colors ${isActive ? role.iconColor : "text-slate-400"}`} />
-                      <span className={`text-sm font-bold transition-colors ${isActive ? "text-slate-900" : "text-slate-600"}`}>
+                      <Icon className={`w-8 h-8 mb-2 transition-colors ${isActive ? role.iconColor : "text-white/50"}`} />
+                      <span className={`text-sm font-bold transition-colors ${isActive ? "text-white" : "text-white/75"}`}>
                         {t(`register.${role.id}`)}
                       </span>
                       {isActive && (
@@ -213,10 +215,10 @@ const RegisterStep1 = ({ onSuccess }) => {
             </Button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-slate-100">
-            <p className="text-center text-sm font-medium text-slate-600">
+          <div className="mt-6 pt-5 border-t border-white/15">
+            <p className="text-center text-sm font-medium text-white/60">
               Already have an account?{" "}
-              <Link to="/login" className="font-bold text-[#3b38e4] hover:text-[#302dc4] transition-colors">
+              <Link to="/login" className="font-bold text-primary-400 hover:text-primary-300 transition-colors">
                 Log in
               </Link>
             </p>

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import DealerHeader from "../../components/dealer/DealerHeader";
+import DashboardBackground from "../../components/ui/DashboardBackground";
 import ProfileAvatar from "../../components/ProfileAvatar";
 import EditProfileModal from "../../components/EditProfileModal";
 import RequirementModal from "../../components/dealer/RequirementModal";
@@ -128,56 +129,34 @@ const DealerProfile = () => {
     : (user?.dealerProfile?.products || []);
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden bg-[#f8faff] text-slate-800">
-      {/* SapphireIQ Ambient Glow Backdrop (Light) */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e0e7ff25_1px,transparent_1px),linear-gradient(to_bottom,#e0e7ff25_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        
-        {/* Ambient floating pastel orbs */}
-        <motion.div
-          animate={{ x: [0, 25, 0], y: [0, -30, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 -left-20 w-[550px] h-[550px] rounded-full bg-[#3b38e4]/08 blur-[130px]"
-        />
-        <motion.div
-          animate={{ x: [0, -30, 0], y: [0, 35, 0], scale: [1, 1.08, 1] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute top-1/4 -right-24 w-[600px] h-[600px] rounded-full bg-[#00b4d8]/08 blur-[140px]"
-        />
-        <motion.div
-          animate={{ x: [0, 20, 0], y: [0, -25, 0], scale: [1, 1.12, 1] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-          className="absolute -bottom-28 left-1/3 w-[650px] h-[650px] rounded-full bg-[#8b5cf6]/06 blur-[150px]"
-        />
-      </div>
-
+    <DashboardBackground overlayClassName="bg-gradient-to-br from-[#07110b]/80 via-[#0e1b18]/65 to-[#07110b]/86">
       {/* Header */}
       <DealerHeader showBackToDashboard={true} />
 
       {/* Page Content */}
       <main className="relative z-10 flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        
+
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm text-slate-500 font-medium">
-            <Link to="/dealer/dashboard" className="hover:text-slate-900 transition">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-sm text-white/60 font-medium">
+            <Link to="/dealer/dashboard" className="hover:text-white transition">
               Dashboard
             </Link>
             <span>/</span>
-            <span className="text-slate-900 font-semibold">My Profile & Requirements</span>
+            <span className="text-white font-semibold">My Profile & Requirements</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setIsEditModalOpen(true)}
-              className="text-xs text-white bg-[#3b38e4] hover:bg-[#302dc4] px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 font-semibold shadow-sm shadow-[#3b38e4]/25 cursor-pointer"
+              className="text-xs text-white bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 font-semibold shadow-md shadow-primary-500/25 cursor-pointer"
             >
               <Edit2 className="w-3.5 h-3.5" />
               <span>Edit Profile</span>
             </button>
             <Link
               to="/dealer/dashboard"
-              className="text-xs text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-xl border border-slate-200 transition flex items-center gap-1.5 font-semibold"
+              className="text-xs text-white/85 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl border border-white/15 transition flex items-center gap-1.5 font-semibold"
             >
               <span>←</span> Back to Dashboard
             </Link>
@@ -189,108 +168,107 @@ const DealerProfile = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm text-slate-800"
+          className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-xl text-white"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10">
             <div className="flex items-center gap-4 sm:gap-5">
-              {/* Profile Avatar with click-to-upload capability */}
               <div className="shrink-0">
                 <ProfileAvatar />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                     {user?.firstName} {user?.lastName}
                   </h1>
-                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#3b38e4] border border-indigo-200">
+                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
                     Dealer
                   </span>
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary-500/20 text-primary-300 border border-primary-400/30">
                     Active
                   </span>
                 </div>
-                <p className="text-sm text-slate-500 font-medium">
+                <p className="text-sm text-white/65 font-medium">
                   Dealer Registration & Crop Purchase Profile
                 </p>
               </div>
             </div>
 
             {/* Quick Stats Pill */}
-            <div className="flex items-center gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3 self-start md:self-auto">
+            <div className="flex items-center gap-4 bg-white/5 border border-white/15 rounded-2xl px-4 py-3 self-start md:self-auto">
               <div className="text-center">
-                <p className="text-xs text-slate-500 font-medium">Registered Crops</p>
-                <p className="text-lg font-bold text-slate-900">{effectiveCrops.length}</p>
+                <p className="text-xs text-white/55 font-medium">Registered Crops</p>
+                <p className="text-lg font-bold text-white">{effectiveCrops.length}</p>
               </div>
-              <div className="h-8 w-px bg-slate-200" />
+              <div className="h-8 w-px bg-white/15" />
               <div className="text-center">
-                <p className="text-xs text-slate-500 font-medium">Active Requirements</p>
-                <p className="text-lg font-bold text-[#3b38e4]">{activeCount} / {MAX_REQUIREMENTS}</p>
+                <p className="text-xs text-white/55 font-medium">Active Requirements</p>
+                <p className="text-lg font-bold text-primary-400">{activeCount} / {MAX_REQUIREMENTS}</p>
               </div>
             </div>
           </div>
 
           {/* Registration Details Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-1">
-                <User className="w-3.5 h-3.5 text-[#3b38e4]" />
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+              <div className="flex items-center gap-2 text-white/55 text-xs font-semibold mb-1">
+                <User className="w-3.5 h-3.5 text-primary-400" />
                 <span>Full Name</span>
               </div>
-              <p className="text-sm font-bold text-slate-800 truncate">
+              <p className="text-sm font-bold text-white truncate">
                 {user?.firstName} {user?.lastName}
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-1">
-                <Mail className="w-3.5 h-3.5 text-[#3b38e4]" />
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+              <div className="flex items-center gap-2 text-white/55 text-xs font-semibold mb-1">
+                <Mail className="w-3.5 h-3.5 text-primary-400" />
                 <span>Email Address</span>
               </div>
-              <p className="text-sm font-bold text-slate-800 truncate">
+              <p className="text-sm font-bold text-white truncate">
                 {user?.email}
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-1">
-                <Phone className="w-3.5 h-3.5 text-[#3b38e4]" />
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+              <div className="flex items-center gap-2 text-white/55 text-xs font-semibold mb-1">
+                <Phone className="w-3.5 h-3.5 text-primary-400" />
                 <span>Mobile Number</span>
               </div>
-              <p className="text-sm font-bold text-slate-800 truncate">
+              <p className="text-sm font-bold text-white truncate">
                 +91 {user?.mobile}
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-1">
-                <MapPin className="w-3.5 h-3.5 text-[#3b38e4]" />
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+              <div className="flex items-center gap-2 text-white/55 text-xs font-semibold mb-1">
+                <MapPin className="w-3.5 h-3.5 text-primary-400" />
                 <span>Business Address</span>
               </div>
-              <p className="text-sm font-bold text-slate-800 line-clamp-1">
+              <p className="text-sm font-bold text-white line-clamp-1">
                 {user?.address || "—"}
               </p>
             </div>
           </div>
 
           {/* Registered Crops Area */}
-          <div className="mt-6 pt-6 border-t border-slate-100">
+          <div className="mt-6 pt-6 border-t border-white/10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Package className="w-4 h-4 text-emerald-600" />
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Package className="w-4 h-4 text-primary-400" />
                   <span>Selected Crops from Registration</span>
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-white/55 mt-0.5">
                   These crops were chosen during registration. They are reused automatically for your purchase requirements.
                 </p>
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 self-start sm:self-auto">
                 {effectiveCrops.length} Registered Crop{effectiveCrops.length === 1 ? "" : "s"}
               </span>
             </div>
 
             {effectiveCrops.length === 0 ? (
-              <p className="text-xs text-slate-400 italic bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p className="text-xs text-white/45 italic bg-white/5 p-3 rounded-xl border border-white/10">
                 No crops were registered during signup.
               </p>
             ) : (
@@ -300,16 +278,16 @@ const DealerProfile = () => {
                   return (
                     <span
                       key={crop}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
                         hasRequirement
-                          ? "bg-indigo-50 border-indigo-200 text-[#3b38e4] shadow-sm"
-                          : "bg-slate-50 border-slate-200 text-slate-700"
+                          ? "bg-emerald-100 border-emerald-300 text-emerald-900 shadow-sm"
+                          : "bg-white/10 border-white/15 text-white/85"
                       }`}
                     >
                       <span>🌾</span>
                       <span>{crop}</span>
                       {hasRequirement && (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 ml-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 ml-0.5" />
                       )}
                     </span>
                   );
@@ -323,21 +301,21 @@ const DealerProfile = () => {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="text-2xl font-extrabold text-white tracking-tight">
                   My Crop Purchase Requirements
                 </h2>
                 <span
                   className={`text-xs font-bold px-3 py-1 rounded-full border ${
                     isLimitReached
-                      ? "bg-amber-50 text-amber-700 border-amber-200"
-                      : "bg-indigo-50 text-[#3b38e4] border-indigo-200"
+                      ? "bg-amber-500/20 text-amber-300 border-amber-400/30"
+                      : "bg-primary-500/20 text-primary-300 border-primary-400/30"
                   }`}
                 >
                   {activeCount} / {MAX_REQUIREMENTS} Active
                 </span>
               </div>
-              <p className="text-sm text-slate-500 mt-1 font-medium">
+              <p className="text-sm text-white/65 mt-1 font-medium">
                 Configure purchasing criteria for crops you registered. Maintain up to 3 active purchase requirements.
               </p>
             </div>
@@ -348,27 +326,27 @@ const DealerProfile = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm flex items-start gap-3"
+              className="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs sm:text-sm flex items-start gap-3 backdrop-blur-xl"
             >
-              <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-amber-900">
+                <p className="font-bold text-amber-200">
                   Maximum Limit Reached (3 of 3 Active Requirements)
                 </p>
-                <p className="text-amber-700 mt-0.5">
+                <p className="text-amber-200/80 mt-0.5">
                   You have configured the maximum allowed of 3 active requirements. To add a requirement for another registered crop, please edit or delete an existing requirement.
                 </p>
               </div>
             </motion.div>
           ) : (
-            <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-[#3b38e4] text-xs sm:text-sm flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-primary-500/15 border border-primary-400/30 text-primary-200 text-xs sm:text-sm flex items-center justify-between gap-3 backdrop-blur-xl">
               <div className="flex items-center gap-2.5">
-                <Info className="w-4 h-4 text-[#3b38e4] shrink-0" />
+                <Info className="w-4 h-4 text-primary-300 shrink-0" />
                 <span className="font-medium">
                   You have <strong>{MAX_REQUIREMENTS - activeCount}</strong> requirement slot{MAX_REQUIREMENTS - activeCount === 1 ? "" : "s"} available.
                 </span>
               </div>
-              <span className="text-[11px] font-bold text-[#3b38e4] bg-indigo-100/70 px-2.5 py-0.5 rounded-full border border-indigo-200">
+              <span className="text-[11px] font-bold text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
                 Max 3 Allowed
               </span>
             </div>
@@ -376,19 +354,19 @@ const DealerProfile = () => {
 
           {/* Loading State */}
           {loading && (
-            <div className="flex flex-col items-center justify-center py-12 text-slate-500">
-              <Loader2 className="w-8 h-8 animate-spin text-[#3b38e4] mb-2" />
+            <div className="flex flex-col items-center justify-center py-12 text-white/65">
+              <Loader2 className="w-8 h-8 animate-spin text-primary-400 mb-2" />
               <p className="text-sm font-medium">Loading purchase requirements...</p>
             </div>
           )}
 
           {/* Error State */}
           {error && !loading && (
-            <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-600 text-sm flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-red-500/15 border border-red-400/30 text-red-200 text-sm flex items-center justify-between backdrop-blur-xl">
               <span>{error}</span>
               <button
                 onClick={fetchRequirements}
-                className="px-3 py-1 bg-red-100 hover:bg-red-200 rounded-lg text-xs font-semibold transition"
+                className="px-3 py-1 bg-red-500/25 hover:bg-red-500/35 rounded-lg text-xs font-semibold transition cursor-pointer"
               >
                 Retry
               </button>
@@ -398,18 +376,18 @@ const DealerProfile = () => {
           {/* ── Active Requirements Grid ── */}
           {!loading && (
             <div className="space-y-4">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <span>📋</span>
                 <span>Active Purchase Requirements ({requirements.length})</span>
               </h3>
 
               {requirements.length === 0 ? (
-                <div className="bg-white border border-slate-200/90 rounded-3xl p-8 text-center text-slate-600 shadow-sm">
-                  <Package className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                  <h4 className="text-base font-bold text-slate-900 mb-1">
+                <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-8 text-center text-white/70 shadow-xl">
+                  <Package className="w-12 h-12 text-white/30 mx-auto mb-3" />
+                  <h4 className="text-base font-bold text-white mb-1">
                     No active purchase requirements yet
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-5">
+                  <p className="text-xs sm:text-sm text-white/60 max-w-md mx-auto mb-5">
                     Configure purchase requirements for your registered crops below. Set your required quantity, expected price, and delivery preferences.
                   </p>
                 </div>
@@ -421,89 +399,89 @@ const DealerProfile = () => {
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: index * 0.08 }}
-                      className="bg-white border border-slate-200/90 rounded-3xl p-5 shadow-sm flex flex-col justify-between hover:border-[#3b38e4]/50 hover:shadow-md transition-all duration-300 group"
+                      className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-5 shadow-xl flex flex-col justify-between hover:border-primary-400/45 hover:bg-black/45 transition-all duration-300 group text-white"
                     >
                       <div>
-                        {/* Card Header: Crop Name + Status */}
-                        <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                        {/* Card Header */}
+                        <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-white/10">
                           <div>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#3b38e4] bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                               Registered Crop
                             </span>
-                            <h4 className="text-lg font-extrabold text-slate-900 flex items-center gap-1.5 mt-1">
+                            <h4 className="text-lg font-extrabold text-white flex items-center gap-1.5 mt-1.5">
                               <span>🌾</span> {req.crop}
                             </h4>
                           </div>
-                          <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-primary-500/20 text-primary-300 border border-primary-400/30">
                             Active
                           </span>
                         </div>
 
-                        {/* Card Key Metrics: Quantity & Price */}
+                        {/* Card Key Metrics */}
                         <div className="grid grid-cols-2 gap-2.5 mb-4">
-                          <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-3">
-                            <p className="text-[11px] text-slate-500 font-medium mb-0.5">Required Quantity</p>
-                            <p className="text-base font-bold text-slate-900">
+                          <div className="bg-white/5 border border-white/10 rounded-2xl p-3">
+                            <p className="text-[11px] text-white/55 font-medium mb-0.5">Required Quantity</p>
+                            <p className="text-base font-bold text-white">
                               {req.quantity}{" "}
-                              <span className="text-xs font-normal text-slate-500">{req.quantityUnit}</span>
+                              <span className="text-xs font-normal text-white/60">{req.quantityUnit}</span>
                             </p>
                           </div>
 
-                          <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-3">
-                            <p className="text-[11px] text-slate-500 font-medium mb-0.5">Expected Price</p>
-                            <p className="text-base font-bold text-emerald-600">
+                          <div className="bg-white/5 border border-white/10 rounded-2xl p-3">
+                            <p className="text-[11px] text-white/55 font-medium mb-0.5">Expected Price</p>
+                            <p className="text-base font-bold text-emerald-300">
                               ₹{req.expectedPrice?.toLocaleString()}{" "}
-                              <span className="text-xs font-normal text-slate-500">/ {req.priceUnit?.replace(/^Per\s+/i, '')}</span>
+                              <span className="text-xs font-normal text-white/60">/ {req.priceUnit?.replace(/^Per\s+/i, '')}</span>
                             </p>
                           </div>
                         </div>
 
                         {/* Optional Preferences */}
-                        <div className="space-y-2 text-xs text-slate-600 mb-4 bg-slate-50 rounded-2xl p-3 border border-slate-200/60">
+                        <div className="space-y-2 text-xs text-white/75 mb-4 bg-white/5 rounded-2xl p-3 border border-white/10">
                           {req.deliveryLocation && (
                             <div className="flex items-start gap-2">
-                              <MapPin className="w-3.5 h-3.5 text-[#3b38e4] shrink-0 mt-0.5" />
+                              <MapPin className="w-3.5 h-3.5 text-primary-400 shrink-0 mt-0.5" />
                               <div>
-                                <span className="text-slate-400">Location: </span>
-                                <span className="font-semibold text-slate-800">{req.deliveryLocation}</span>
+                                <span className="text-white/50">Location: </span>
+                                <span className="font-semibold text-white">{req.deliveryLocation}</span>
                               </div>
                             </div>
                           )}
 
                           {req.qualityGrade && (
                             <div className="flex items-start gap-2">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                               <div>
-                                <span className="text-slate-400">Quality: </span>
-                                <span className="font-semibold text-slate-800">{req.qualityGrade}</span>
+                                <span className="text-white/50">Quality: </span>
+                                <span className="font-semibold text-white">{req.qualityGrade}</span>
                               </div>
                             </div>
                           )}
 
                           {req.notes && (
                             <div className="flex items-start gap-2">
-                              <Info className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                              <Info className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                               <div>
-                                <span className="text-slate-400">Notes: </span>
-                                <span className="font-semibold text-slate-800">{req.notes}</span>
+                                <span className="text-white/50">Notes: </span>
+                                <span className="font-semibold text-white">{req.notes}</span>
                               </div>
                             </div>
                           )}
 
                           {!req.deliveryLocation && !req.qualityGrade && !req.notes && (
-                            <p className="text-slate-400 italic text-[11px]">No additional preferences specified.</p>
+                            <p className="text-white/45 italic text-[11px]">No additional preferences specified.</p>
                           )}
                         </div>
                       </div>
 
-                      {/* Card Actions: Edit & Delete */}
-                      <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                      {/* Card Actions */}
+                      <div className="flex items-center gap-2 pt-3 border-t border-white/10">
                         <button
                           type="button"
                           onClick={() => handleEditRequirement(req)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold transition"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition cursor-pointer"
                         >
-                          <Edit2 className="w-3.5 h-3.5 text-[#3b38e4]" />
+                          <Edit2 className="w-3.5 h-3.5 text-primary-400" />
                           <span>Edit</span>
                         </button>
 
@@ -511,7 +489,7 @@ const DealerProfile = () => {
                           type="button"
                           disabled={deletingId === req._id}
                           onClick={() => handleDeleteRequirement(req)}
-                          className="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition disabled:opacity-50 inline-flex items-center gap-1.5"
+                          className="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-400/30 text-xs font-bold transition disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer"
                           title="Delete requirement to free a slot"
                         >
                           {deletingId === req._id ? (
@@ -530,24 +508,24 @@ const DealerProfile = () => {
           )}
 
           {/* ── Registered Crops Configuration Area ── */}
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-7 shadow-sm mt-8">
+          <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-3xl p-6 sm:p-7 shadow-xl mt-8 text-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-amber-500" />
+                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-amber-400" />
                   <span>Configure Requirements for Registered Crops</span>
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-white/60 mt-1">
                   Click on an unconfigured crop below to add a purchase requirement. The crop name will be applied automatically.
                 </p>
               </div>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-white/65">
                 {activeCount} of {MAX_REQUIREMENTS} slots used
               </span>
             </div>
 
             {effectiveCrops.length === 0 ? (
-              <p className="text-sm text-slate-400">No crops available in dealer profile.</p>
+              <p className="text-sm text-white/50">No crops available in dealer profile.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {effectiveCrops.map((crop) => {
@@ -559,15 +537,15 @@ const DealerProfile = () => {
                       key={crop}
                       className={`p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                         isConfigured
-                          ? "bg-indigo-50/60 border-indigo-200"
-                          : "bg-slate-50 border-slate-200/70 hover:border-slate-300"
+                          ? "bg-primary-500/15 border-primary-400/35"
+                          : "bg-white/5 border-white/15 hover:border-white/30"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="text-xl">🌾</span>
                         <div className="truncate">
-                          <p className="text-sm font-bold text-slate-900 truncate">{crop}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-sm font-bold text-white truncate">{crop}</p>
+                          <p className="text-[11px] text-white/60">
                             {isConfigured ? "✓ Active requirement set" : "Ready to configure"}
                           </p>
                         </div>
@@ -577,9 +555,9 @@ const DealerProfile = () => {
                         <button
                           type="button"
                           onClick={() => handleEditRequirement(existingReq)}
-                          className="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#3b38e4] text-xs font-bold border border-indigo-200 shadow-sm transition flex items-center gap-1"
+                          className="shrink-0 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 shadow-sm transition flex items-center gap-1 cursor-pointer"
                         >
-                          <Edit2 className="w-3 h-3" />
+                          <Edit2 className="w-3 h-3 text-primary-300" />
                           <span>Edit</span>
                         </button>
                       ) : (
@@ -589,8 +567,8 @@ const DealerProfile = () => {
                           onClick={() => handleAddRequirement(crop)}
                           className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm ${
                             isLimitReached
-                              ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
-                              : "bg-[#3b38e4] hover:bg-[#302dc4] text-white shadow-md shadow-[#3b38e4]/25"
+                              ? "bg-white/5 text-white/35 border border-white/10 cursor-not-allowed"
+                              : "bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white shadow-md shadow-primary-500/25 cursor-pointer"
                           }`}
                           title={isLimitReached ? "3/3 requirements reached. Delete one to free a slot." : `Configure requirement for ${crop}`}
                         >
@@ -624,7 +602,7 @@ const DealerProfile = () => {
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
       />
-    </div>
+    </DashboardBackground>
   );
 };
 
