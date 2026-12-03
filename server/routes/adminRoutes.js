@@ -5,6 +5,7 @@ const {
   updateUserStatus, 
   deleteUser 
 } = require("../controllers/adminController");
+const { getAdminRatingStatsHandler } = require("../controllers/ratingController");
 const { authenticateUser, authorizeRoles } = require("../middleware/authenticate");
 
 const router = express.Router();
@@ -14,6 +15,9 @@ router.use(authenticateUser, authorizeRoles("admin"));
 
 // GET /api/admin/stats
 router.get("/stats", getDashboardStats);
+
+// GET /api/admin/ratings/stats
+router.get("/ratings/stats", getAdminRatingStatsHandler);
 
 // GET /api/admin/users
 router.get("/users", getAllUsers);

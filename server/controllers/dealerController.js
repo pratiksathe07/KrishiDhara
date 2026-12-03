@@ -2,6 +2,7 @@ const PurchaseRequirement = require("../models/PurchaseRequirement");
 const User = require("../models/User");
 const AppError = require("../utils/AppError");
 const { ALLOWED_PRODUCTS } = require("../constants/dealerProducts");
+const { getUsersRatingMap } = require("../utils/ratingStats");
 
 const VALID_QUANTITY_UNITS = ["Ton", "Quintal", "Kilogram (kg)"];
 const VALID_PRICE_UNITS = ["Per ton", "Per quintal", "Per kg"];
@@ -332,8 +333,14 @@ const getActiveDealerRequirements = async (req, res, next) => {
       });
     }
 
+    const dealerRatingMap = await getUsersRatingMap(requirements.map((r) => r.dealerId?._id));
+
     // Format response ensuring no sensitive fields are present and both dealer / dealerId are convenient
     const formatted = requirements.map((r) => {
+      const ratingSummary = dealerRatingMap[String(r.dealerId._id)] || {
+        averageRating: 0,
+        totalRatings: 0,
+      };
       const dealerObj = {
         _id: r.dealerId._id,
         firstName: r.dealerId.firstName,
@@ -344,6 +351,7 @@ const getActiveDealerRequirements = async (req, res, next) => {
         address: r.dealerId.address || "",
         profilePicture: r.dealerId.profilePicture || "",
         registeredCrops: r.dealerId.dealerProfile?.products || [],
+        ratingSummary,
       };
 
       return {

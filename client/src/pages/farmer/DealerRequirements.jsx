@@ -19,7 +19,12 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { getActiveDealerRequirements } from "../../services/dealerService";
+import {
+  createPurchaseTransaction,
+  getMyPurchaseTransactions,
+} from "../../services/purchaseTransactionService";
 import ContactDealerModal from "../../components/farmer/ContactDealerModal";
+import InlineStarBadge from "../../components/ratings/InlineStarBadge";
 import { DEALER_PRODUCTS } from "../../constants/dealerProducts";
 import { useAuth } from "../../context/AuthContext";
 
@@ -84,20 +89,48 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
   const [customArea, setCustomArea] = useState("");
   const [nearMeOnly, setNearMeOnly] = useState(false);
 
-  // Contact Modal
+  // Contact Modal & Purchase Requests
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [selectedReqForContact, setSelectedReqForContact] = useState(null);
+  const [myTxByReq, setMyTxByReq] = useState({});
+  const [requestingId, setRequestingId] = useState(null);
 
   const fetchRequirements = useCallback(async () => {
     try {
-      const res = await getActiveDealerRequirements();
+      const [res, txRes] = await Promise.all([
+        getActiveDealerRequirements(),
+        user?.role === "farmer" ? getMyPurchaseTransactions() : Promise.resolve(null),
+      ]);
       if (res.data?.success) {
         setRequirements(res.data.data.requirements || []);
+      }
+      if (txRes?.data?.success) {
+        const map = {};
+        for (const tx of txRes.data.data.transactions || []) {
+          const reqId = String(tx.requirementId?._id || tx.requirementId);
+          if (["Pending", "Accepted", "Completed Pending Confirmation"].includes(tx.status)) {
+            map[reqId] = tx.status;
+          }
+        }
+        setMyTxByReq(map);
       }
     } catch (err) {
       toast.error(err.message || "Failed to load dealer buying requirements.");
     }
-  }, []);
+  }, [user?.role]);
+
+  const handleRequestPurchase = async (req) => {
+    setRequestingId(req._id);
+    try {
+      const res = await createPurchaseTransaction({ requirementId: req._id });
+      toast.success(res.data?.message || "Purchase request sent to dealer!");
+      await fetchRequirements();
+    } catch (err) {
+      toast.error(err.message || "Could not send purchase request.");
+    } finally {
+      setRequestingId(null);
+    }
+  };
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -402,6 +435,7 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                             <h4 className="font-extrabold text-white text-sm truncate">
                               {dealerName}
                             </h4>
+                            <InlineStarBadge ratingSummary={dealer.ratingSummary} />
                             <span className="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded-full border border-emerald-300">
                               Dealer
                             </span>
@@ -493,8 +527,8 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                     )}
                   </div>
 
-                  {/* Actions: Call Dealer + Inquire */}
-                  <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                  {/* Actions: Call Dealer + Request Purchase + View Details */}
+                  <div className="pt-3 mt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => handleOpenContact(req)}
@@ -503,23 +537,41 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
                       View Details
                     </button>
 
-                    {dealer.mobile ? (
-                      <a
-                        href={`tel:${dealer.mobile}`}
-                        className="px-4 py-2 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-bold text-xs shadow-md shadow-primary-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>Call Dealer ({dealer.mobile})</span>
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleOpenContact(req)}
-                        className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-bold cursor-pointer"
-                      >
-                        Contact
-                      </button>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {user?.role === "farmer" &&
+                        (myTxByReq[req._id] ? (
+                          <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-primary-200">
+                            Deal: {myTxByReq[req._id]}
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={requestingId === req._id}
+                            onClick={() => handleRequestPurchase(req)}
+                            className="px-3.5 py-2 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-xs transition cursor-pointer disabled:opacity-50"
+                          >
+                            {requestingId === req._id ? "Sending..." : "Request Purchase"}
+                          </button>
+                        ))}
+
+                      {dealer.mobile ? (
+                        <a
+                          href={`tel:${dealer.mobile}`}
+                          className="px-4 py-2 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-bold text-xs shadow-md shadow-primary-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>Call ({dealer.mobile})</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenContact(req)}
+                          className="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-bold cursor-pointer"
+                        >
+                          Contact
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -533,6 +585,7 @@ const DealerRequirements = ({ embedded = false, limit = null }) => {
         isOpen={contactModalOpen}
         onClose={() => setContactModalOpen(false)}
         requirement={selectedReqForContact}
+        onTransactionCreated={fetchRequirements}
       />
     </div>
   );

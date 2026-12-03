@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const LabourRequirement = require("../models/LabourRequirement");
 const User = require("../models/User");
 const AppError = require("../utils/AppError");
+const { getUsersRatingMap } = require("../utils/ratingStats");
 
 /**
  * @desc    Create a new labour requirement (Farmer or Admin)
@@ -184,14 +185,26 @@ const getAllRequirements = async (req, res, next) => {
         .sort({ urgency: -1, createdAt: -1 })
         .skip(skip)
         .limit(limitNum)
-        .populate("farmerId", "firstName lastName mobile email farmerProfile profilePicture"),
+        .populate("farmerId", "firstName lastName mobile email farmerProfile profilePicture")
+        .lean(),
       LabourRequirement.countDocuments(filter),
     ]);
+
+    const farmerRatingMap = await getUsersRatingMap(
+      requirements.map((r) => r.farmerId?._id)
+    );
+    const enrichedRequirements = requirements.map((r) => ({
+      ...r,
+      farmerRatingSummary: farmerRatingMap[String(r.farmerId?._id)] || {
+        averageRating: 0,
+        totalRatings: 0,
+      },
+    }));
 
     return res.status(200).json({
       success: true,
       data: {
-        requirements,
+        requirements: enrichedRequirements,
         total,
         page: pageNum,
         totalPages: Math.ceil(total / limitNum),

@@ -6,12 +6,19 @@ import { useTranslation } from "react-i18next";
 import DealerHeader from "../../components/dealer/DealerHeader";
 import DashboardBackground from "../../components/ui/DashboardBackground";
 import DealerPostFeed from "./DealerPostFeed";
+import DealerTransactionsPanel from "./DealerTransactionsPanel";
+import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
+import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
+import StarRatingModal from "../../components/ratings/StarRatingModal";
 import { getDealerRequirements } from "../../services/dealerService";
+import { getMyRatingSummary, getEligibleRatings } from "../../services/ratingService";
+import { getMyPurchaseTransactions } from "../../services/purchaseTransactionService";
 import { Plus } from "lucide-react";
 
 const getNavItems = (t) => [
   { id: "dashboard", icon: "▦", label: t('dashboard.navDashboard') },
   { id: "post", icon: "📢", label: "Post Crop Need" },
+  { id: "deals", icon: "⭐", label: "Deals & Ratings" },
   { id: "profile", icon: "📋", label: "Profile & Registered Crops", href: "/dealer/profile" },
 ];
 
@@ -20,7 +27,26 @@ const DealerDashboard = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("dashboard");
   const [activeListingsCount, setActiveListingsCount] = useState(0);
+  const [dealsCount, setDealsCount] = useState(0);
+  const [ratingSummary, setRatingSummary] = useState(null);
+  const [pendingRatings, setPendingRatings] = useState([]);
+  const [loadingRatings, setLoadingRatings] = useState(true);
+  const [rateTarget, setRateTarget] = useState(null);
   const navItems = getNavItems(t);
+
+  const loadDealerHomeStats = () => {
+    setLoadingRatings(true);
+    Promise.all([getMyRatingSummary(), getEligibleRatings(), getMyPurchaseTransactions()])
+      .then(([sumRes, eligRes, txRes]) => {
+        if (sumRes.data?.success) setRatingSummary(sumRes.data.data);
+        if (eligRes.data?.success) setPendingRatings(eligRes.data.data?.pendingRatings || []);
+        if (txRes.data?.success) {
+          setDealsCount(txRes.data.data?.transactions?.length || 0);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoadingRatings(false));
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -31,6 +57,8 @@ const DealerDashboard = () => {
         }
       })
       .catch(() => {});
+
+    loadDealerHomeStats();
 
     return () => {
       isMounted = false;
@@ -121,6 +149,16 @@ const DealerDashboard = () => {
               >
                 <DealerPostFeed user={user} />
               </motion.div>
+            ) : activeTab === "deals" ? (
+              <motion.div
+                key="deals"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <DealerTransactionsPanel />
+              </motion.div>
             ) : (
               <motion.div
                 key="dashboard"
@@ -170,13 +208,19 @@ const DealerDashboard = () => {
                     },
                     {
                       icon: "👨‍🌾",
-                      label: t('dashboard.farmerContacts'),
-                      value: "Direct",
+                      label: t('dashboard.farmerContacts', 'Purchase Deals'),
+                      value: String(dealsCount),
+                      onClick: () => setActiveTab("deals"),
+                      action: "Manage Deals →",
                     },
                     {
-                      icon: "📦",
-                      label: t('dashboard.products'),
-                      value: String(user?.dealerProfile?.products?.length || "0"),
+                      icon: "⭐",
+                      label: "Average Rating",
+                      value: ratingSummary?.totalRatings
+                        ? `${ratingSummary.averageRating.toFixed(1)}/5`
+                        : "—",
+                      highlight: true,
+                      onClick: () => setActiveTab("deals"),
                     },
                   ].map((stat, i) => (
                     <motion.div
@@ -252,6 +296,26 @@ const DealerDashboard = () => {
                     )}
                   </div>
                 </motion.div>
+
+                {/* Dealer Ratings Summary & Eligible Pending Ratings */}
+                <RatingSummaryCard
+                  summary={ratingSummary}
+                  loading={loadingRatings}
+                  title="Your Dealer Ratings"
+                />
+
+                <PendingRatingsBanner
+                  pendingRatings={pendingRatings}
+                  loading={loadingRatings}
+                  onOpenRate={setRateTarget}
+                />
+
+                <StarRatingModal
+                  isOpen={Boolean(rateTarget)}
+                  onClose={() => setRateTarget(null)}
+                  target={rateTarget}
+                  onSuccess={loadDealerHomeStats}
+                />
               </motion.div>
             )}
           </AnimatePresence>

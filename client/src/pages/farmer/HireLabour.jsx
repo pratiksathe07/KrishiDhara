@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getLabours } from "../../services/userService";
+import InlineStarBadge from "../../components/ratings/InlineStarBadge";
 import { Search, X, Users, Briefcase, Phone, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -55,9 +56,12 @@ const LabourCard = ({ labour, index }) => {
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="text-white font-bold text-base truncate">
-            {labour.firstName} {labour.lastName}
-          </h3>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-white font-bold text-base truncate">
+              {labour.firstName} {labour.lastName}
+            </h3>
+            <InlineStarBadge ratingSummary={labour.ratingSummary} />
+          </div>
           {exp !== undefined && (
             <p className="text-white/65 text-xs mt-0.5 flex items-center gap-1 font-medium">
               <Briefcase className="w-3.5 h-3.5 text-primary-400" />

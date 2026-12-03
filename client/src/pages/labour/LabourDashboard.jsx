@@ -7,13 +7,20 @@ import ProfileAvatar from "../../components/ProfileAvatar";
 import ProfileDropdown from "../../components/ProfileDropdown";
 import GetJob from "./GetJob";
 import LabourProfileView from "./LabourProfileView";
+import LabourTransactionsPanel from "./LabourTransactionsPanel";
+import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
+import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
+import StarRatingModal from "../../components/ratings/StarRatingModal";
 import DashboardBackground from "../../components/ui/DashboardBackground";
 import { getAllLabourRequirements } from "../../services/labourRequirementService";
+import { getMyRatingSummary, getEligibleRatings } from "../../services/ratingService";
+import { getMyLabourHirings } from "../../services/labourHiringService";
 import { Briefcase, ArrowRight, MapPin, Calendar, Users, Phone } from "lucide-react";
 
 const getNavItems = (t) => [
   { id: "dashboard", icon: "🏠", label: t('dashboard.navDashboard') },
   { id: "get-job", icon: "💼", label: t('dashboard.navGetJob', 'Get Job') },
+  { id: "my-jobs", icon: "⭐", label: "My Jobs & Ratings" },
 ];
 
 const LabourDashboard = () => {
@@ -22,7 +29,27 @@ const LabourDashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [activeJobsCount, setActiveJobsCount] = useState(0);
   const [recentJobs, setRecentJobs] = useState([]);
+  const [completedJobsCount, setCompletedJobsCount] = useState(0);
+  const [ratingSummary, setRatingSummary] = useState(null);
+  const [pendingRatings, setPendingRatings] = useState([]);
+  const [loadingRatings, setLoadingRatings] = useState(true);
+  const [rateTarget, setRateTarget] = useState(null);
   const navItems = getNavItems(t);
+
+  const loadWorkerStats = () => {
+    setLoadingRatings(true);
+    Promise.all([getMyRatingSummary(), getEligibleRatings(), getMyLabourHirings()])
+      .then(([sumRes, eligRes, hireRes]) => {
+        if (sumRes.data?.success) setRatingSummary(sumRes.data.data);
+        if (eligRes.data?.success) setPendingRatings(eligRes.data.data?.pendingRatings || []);
+        if (hireRes.data?.success) {
+          const list = hireRes.data.data?.hirings || [];
+          setCompletedJobsCount(list.filter((h) => h.status === "Completed").length);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoadingRatings(false));
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -34,6 +61,8 @@ const LabourDashboard = () => {
         }
       })
       .catch(() => {});
+
+    loadWorkerStats();
 
     return () => {
       isMounted = false;
@@ -135,6 +164,16 @@ const LabourDashboard = () => {
               >
                 <GetJob user={user} />
               </motion.div>
+            ) : activeTab === "my-jobs" ? (
+              <motion.div
+                key="my-jobs"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <LabourTransactionsPanel />
+              </motion.div>
             ) : (
               <motion.div
                 key="dashboard"
@@ -173,8 +212,21 @@ const LabourDashboard = () => {
                       onClick: () => setActiveTab("get-job"),
                       action: "Get Job →",
                     },
-                    { icon: "✅", label: t('dashboard.completed'), value: "0" },
-                    { icon: "⭐", label: t('dashboard.rating'), value: "—" },
+                    {
+                      icon: "✅",
+                      label: t('dashboard.completed'),
+                      value: String(completedJobsCount),
+                      onClick: () => setActiveTab("my-jobs"),
+                    },
+                    {
+                      icon: "⭐",
+                      label: t('dashboard.rating'),
+                      value: ratingSummary?.totalRatings
+                        ? `${ratingSummary.averageRating.toFixed(1)}/5`
+                        : "—",
+                      highlight: true,
+                      onClick: () => setActiveTab("my-jobs"),
+                    },
                   ].map((stat, i) => (
                     <motion.div
                       key={stat.label}
@@ -203,6 +255,26 @@ const LabourDashboard = () => {
                     </motion.div>
                   ))}
                 </div>
+
+                {/* Ratings Summary & Eligible Unrated Jobs */}
+                <RatingSummaryCard
+                  summary={ratingSummary}
+                  loading={loadingRatings}
+                  title="Your Worker Ratings"
+                />
+
+                <PendingRatingsBanner
+                  pendingRatings={pendingRatings}
+                  loading={loadingRatings}
+                  onOpenRate={setRateTarget}
+                />
+
+                <StarRatingModal
+                  isOpen={Boolean(rateTarget)}
+                  onClose={() => setRateTarget(null)}
+                  target={rateTarget}
+                  onSuccess={loadWorkerStats}
+                />
 
                 {/* Recent Farm Work Section */}
                 {recentJobs.length > 0 && (

@@ -5,6 +5,7 @@ const AppError = require("../utils/AppError");
 const { ALLOWED_SKILLS } = require("../constants/labourSkills");
 const { ALLOWED_PRODUCTS } = require("../constants/dealerProducts");
 const { normalizeMobile, isValidIndianMobile } = require("../utils/otp");
+const { getUsersRatingMap } = require("../utils/ratingStats");
 
 /**
  * GET /api/users/labours
@@ -44,10 +45,16 @@ const getLabours = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
+    const ratingMap = await getUsersRatingMap(labours.map((l) => l._id));
+    const enrichedLabours = labours.map((l) => ({
+      ...l,
+      ratingSummary: ratingMap[String(l._id)] || { averageRating: 0, totalRatings: 0 },
+    }));
+
     res.status(200).json({
       success: true,
-      count: labours.length,
-      data: { labours },
+      count: enrichedLabours.length,
+      data: { labours: enrichedLabours },
     });
   } catch (err) {
     next(err);
@@ -88,10 +95,16 @@ const getDealers = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
+    const ratingMap = await getUsersRatingMap(dealers.map((d) => d._id));
+    const enrichedDealers = dealers.map((d) => ({
+      ...d,
+      ratingSummary: ratingMap[String(d._id)] || { averageRating: 0, totalRatings: 0 },
+    }));
+
     res.status(200).json({
       success: true,
-      count: dealers.length,
-      data: { dealers },
+      count: enrichedDealers.length,
+      data: { dealers: enrichedDealers },
     });
   } catch (err) {
     next(err);

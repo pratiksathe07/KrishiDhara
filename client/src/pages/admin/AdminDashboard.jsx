@@ -22,9 +22,11 @@ import {
   MessageSquareWarning,
   ShieldCheck,
   Globe,
+  Star,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import ReportsComplaints from "./ReportsComplaints";
+import AdminRatingStats from "./AdminRatingStats";
 
 const AdminDashboard = () => {
   const { authUser, logout } = useAuth();
@@ -37,8 +39,10 @@ const AdminDashboard = () => {
 
   // Data state
   const [stats, setStats] = useState({ farmers: 0, labours: 0, dealers: 0, activeUsers: 0 });
+  const [ratingStats, setRatingStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
+  const [isLoadingRatings, setIsLoadingRatings] = useState(true);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
 
   // Filter state for users
@@ -46,13 +50,30 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     fetchStats();
+    fetchRatingStats();
   }, []);
 
   useEffect(() => {
     if (activeTab === "users") {
       fetchUsers();
+    } else if (activeTab === "ratings") {
+      fetchRatingStats();
     }
   }, [activeTab, userFilters]);
+
+  const fetchRatingStats = async () => {
+    setIsLoadingRatings(true);
+    try {
+      const res = await adminService.getRatingStats();
+      if (res.success) {
+        setRatingStats(res.data);
+      }
+    } catch {
+      toast.error("Failed to fetch platform rating statistics");
+    } finally {
+      setIsLoadingRatings(false);
+    }
+  };
 
   const fetchStats = async () => {
     setIsLoadingStats(true);
@@ -153,6 +174,7 @@ const AdminDashboard = () => {
 
   const navItems = [
     { id: "overview", label: "Dashboard", icon: TrendingUp },
+    { id: "ratings", label: "Rating Statistics", icon: Star },
     { id: "users", label: "User Management", icon: Users },
     { id: "complaints", label: "Reports & Complaints", icon: MessageSquareWarning },
     { id: "settings", label: "System Settings", icon: Settings },
@@ -166,6 +188,8 @@ const AdminDashboard = () => {
   const pageTitle =
     activeTab === "overview"
       ? "Overview"
+      : activeTab === "ratings"
+      ? "Rating Statistics"
       : activeTab === "users"
       ? "User Management"
       : activeTab === "complaints"
@@ -269,11 +293,25 @@ const AdminDashboard = () => {
 
             <button
               type="button"
-              onClick={() => (activeTab === "users" ? fetchUsers() : fetchStats())}
+              onClick={() => {
+                if (activeTab === "users") fetchUsers();
+                else if (activeTab === "ratings") fetchRatingStats();
+                else {
+                  fetchStats();
+                  fetchRatingStats();
+                }
+              }}
               className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-white/90 transition cursor-pointer"
               title="Refresh data"
             >
-              <RefreshCw size={15} className={isLoadingStats || isLoadingUsers ? "animate-spin text-primary-400" : "text-primary-400"} />
+              <RefreshCw
+                size={15}
+                className={
+                  isLoadingStats || isLoadingUsers || isLoadingRatings
+                    ? "animate-spin text-primary-400"
+                    : "text-primary-400"
+                }
+              />
               <span className="hidden sm:inline">Refresh</span>
             </button>
           </header>
@@ -374,6 +412,26 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                 </div>
+
+                {/* Rating Statistics Section inside Overview */}
+                <div className="mt-8">
+                  <AdminRatingStats
+                    ratingStats={ratingStats}
+                    loading={isLoadingRatings}
+                    onRefresh={fetchRatingStats}
+                    compact
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeTab === "ratings" && (
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <AdminRatingStats
+                  ratingStats={ratingStats}
+                  loading={isLoadingRatings}
+                  onRefresh={fetchRatingStats}
+                />
               </div>
             )}
 
@@ -557,6 +615,26 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                 </div>
+
+                {/* Rating Statistics Section inside Overview */}
+                <div className="mt-8">
+                  <AdminRatingStats
+                    ratingStats={ratingStats}
+                    loading={isLoadingRatings}
+                    onRefresh={fetchRatingStats}
+                    compact
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeTab === "ratings" && (
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <AdminRatingStats
+                  ratingStats={ratingStats}
+                  loading={isLoadingRatings}
+                  onRefresh={fetchRatingStats}
+                />
               </div>
             )}
           </div>

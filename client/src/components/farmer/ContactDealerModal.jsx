@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Phone, Mail, MapPin, Package, Award, FileText, CheckCircle2, MessageSquare, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import toast from "react-hot-toast";
+import { createPurchaseTransaction } from "../../services/purchaseTransactionService";
+import { useAuth } from "../../context/AuthContext";
 
 const AVATAR_COLORS = [
   "from-blue-500 to-indigo-600",
@@ -22,10 +26,26 @@ const getAvatarColor = (name = "") =>
  * - Shows available verified contact details (phone, email, address)
  * - Explicitly communicates that in-app messaging is not yet implemented (no fake chat interface)
  */
-const ContactDealerModal = ({ isOpen, onClose, requirement }) => {
+const ContactDealerModal = ({ isOpen, onClose, requirement, onTransactionCreated }) => {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const [submitting, setSubmitting] = useState(false);
 
   if (!isOpen || !requirement) return null;
+
+  const handleRequestDeal = async () => {
+    setSubmitting(true);
+    try {
+      const res = await createPurchaseTransaction({ requirementId: requirement._id });
+      toast.success(res.data?.message || "Purchase request sent to dealer!");
+      onTransactionCreated?.();
+      onClose();
+    } catch (err) {
+      toast.error(err.message || "Could not send purchase request.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const dealer = requirement.dealer || {};
   const dealerName = dealer.name || `${dealer.firstName || "Registered"} ${dealer.lastName || "Dealer"}`.trim();
@@ -244,8 +264,20 @@ const ContactDealerModal = ({ isOpen, onClose, requirement }) => {
             )}
           </div>
 
-          {/* Close button */}
-          <div className="mt-5 pt-4 border-t border-white/10 text-right">
+          {/* Footer Actions */}
+          <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            {user?.role === "farmer" ? (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleRequestDeal}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs font-bold shadow-md transition cursor-pointer disabled:opacity-50"
+              >
+                {submitting ? "Sending Request..." : "Request Purchase Deal"}
+              </button>
+            ) : (
+              <span />
+            )}
             <button
               type="button"
               onClick={onClose}

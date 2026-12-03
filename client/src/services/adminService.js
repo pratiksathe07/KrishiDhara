@@ -24,4 +24,9 @@ export const adminService = {
     const response = await api.delete(`/admin/users/${userId}`);
     return response.data;
   },
+
+  getRatingStats: async () => {
+    const response = await api.get("/admin/ratings/stats");
+    return response.data;
+  },
 };

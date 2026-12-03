@@ -1,13 +1,32 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import ProfileAvatar from "../../components/ProfileAvatar";
 import EditProfileModal from "../../components/EditProfileModal";
+import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
+import { getMyRatingSummary } from "../../services/ratingService";
 import { User, Mail, Phone, MapPin, FileText, ArrowLeft, Edit3 } from "lucide-react";
 
 const FarmerProfileView = ({ user, onBack, onNavigateTab }) => {
   const { t } = useTranslation();
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [ratingSummary, setRatingSummary] = useState(null);
+  const [loadingRating, setLoadingRating] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    getMyRatingSummary()
+      .then((res) => {
+        if (mounted && res.data?.success) setRatingSummary(res.data.data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (mounted) setLoadingRating(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -156,6 +175,9 @@ const FarmerProfileView = ({ user, onBack, onNavigateTab }) => {
           )}
         </div>
       </motion.div>
+
+      {/* Farmer Rating Summary */}
+      <RatingSummaryCard summary={ratingSummary} loading={loadingRating} title="Your Received Ratings" />
 
       {/* Quick Action Shortcuts */}
       <motion.div

@@ -17,6 +17,9 @@ const adminRoutes = require("./routes/adminRoutes");
 const dealerRoutes = require("./routes/dealerRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
 const labourRequirementRoutes = require("./routes/labourRequirementRoutes");
+const labourHiringRoutes = require("./routes/labourHiringRoutes");
+const purchaseTransactionRoutes = require("./routes/purchaseTransactionRoutes");
+const ratingRoutes = require("./routes/ratingRoutes");
 
 const app = express();  
 
@@ -70,6 +73,9 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/dealer", dealerRoutes);
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/labour-requirements", labourRequirementRoutes);
+app.use("/api/labour-hirings", labourHiringRoutes);
+app.use("/api/purchase-transactions", purchaseTransactionRoutes);
+app.use("/api/ratings", ratingRoutes);
 
 // ─── 404 Handler ──────────────────────────────────────────────────────────
 app.use((req, res) => {

@@ -6,8 +6,14 @@ import ViewDealers from "./ViewDealers";
 import DealerRequirements from "./DealerRequirements";
 import { getActiveDealerRequirements } from "../../services/dealerService";
 import { getMyLabourRequirements } from "../../services/labourRequirementService";
+import { getMyRatingSummary, getEligibleRatings } from "../../services/ratingService";
+import { getMyLabourHirings } from "../../services/labourHiringService";
 import FarmerPostFeed from "./FarmerPostFeed";
 import FarmerProfileView from "./FarmerProfileView";
+import FarmerTransactionsPanel from "./FarmerTransactionsPanel";
+import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
+import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
+import StarRatingModal from "../../components/ratings/StarRatingModal";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
 import ProfileAvatar from "../../components/ProfileAvatar";
@@ -17,6 +23,7 @@ import DashboardBackground from "../../components/ui/DashboardBackground";
 const getNavItems = (t) => [
   { id: "dashboard",           icon: "🏠", label: t('dashboard.navDashboard') },
   { id: "labour-requirements", icon: "📢", label: t('dashboard.navLabourRequirements', 'Post') },
+  { id: "transactions",        icon: "⭐", label: "Work & Ratings" },
   { id: "labour",              icon: "👷", label: t('dashboard.navHireLabour') },
   { id: "requirements",        icon: "📋", label: t('dashboard.dealerRequirements', 'Dealer Requirements') },
   { id: "dealers",             icon: "🏪", label: t('dashboard.navDealers') },
@@ -27,6 +34,22 @@ const DashboardHome = ({ user, onNavigateTab }) => {
   const { t } = useTranslation();
   const [requirementsCount, setRequirementsCount] = useState(0);
   const [labourReqCount, setLabourReqCount] = useState(0);
+  const [hiredCount, setHiredCount] = useState(0);
+  const [ratingSummary, setRatingSummary] = useState(null);
+  const [pendingRatings, setPendingRatings] = useState([]);
+  const [loadingRatings, setLoadingRatings] = useState(true);
+  const [rateTarget, setRateTarget] = useState(null);
+
+  const loadRatingData = () => {
+    setLoadingRatings(true);
+    Promise.all([getMyRatingSummary(), getEligibleRatings()])
+      .then(([sumRes, eligRes]) => {
+        if (sumRes.data?.success) setRatingSummary(sumRes.data.data);
+        if (eligRes.data?.success) setPendingRatings(eligRes.data.data?.pendingRatings || []);
+      })
+      .catch(() => {})
+      .finally(() => setLoadingRatings(false));
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -45,6 +68,20 @@ const DashboardHome = ({ user, onNavigateTab }) => {
         }
       })
       .catch(() => {});
+
+    getMyLabourHirings()
+      .then((res) => {
+        if (isMounted && res.data?.success) {
+          const list = res.data.data?.hirings || [];
+          const activeOrDone = list.filter((h) =>
+            ["Accepted", "Completed Pending Confirmation", "Completed"].includes(h.status)
+          ).length;
+          setHiredCount(activeOrDone);
+        }
+      })
+      .catch(() => {});
+
+    loadRatingData();
 
     return () => {
       isMounted = false;
@@ -81,8 +118,19 @@ const DashboardHome = ({ user, onNavigateTab }) => {
           highlight: true,
           onClick: () => onNavigateTab && onNavigateTab("labour-requirements"),
         },
-        { icon: "👷", label: t('dashboard.hiredLabour'), value: "0" },
-        { icon: "🏪", label: t('dashboard.navDealers'), value: "0" },
+        {
+          icon: "👷",
+          label: t('dashboard.hiredLabour'),
+          value: String(hiredCount),
+          onClick: () => onNavigateTab && onNavigateTab("transactions"),
+        },
+        {
+          icon: "⭐",
+          label: "Average Rating",
+          value: ratingSummary?.totalRatings ? `${ratingSummary.averageRating.toFixed(1)}/5` : "—",
+          highlight: true,
+          onClick: () => onNavigateTab && onNavigateTab("transactions"),
+        },
         {
           icon: "📋",
           label: t('dashboard.dealerRequirements', 'Dealer Requirements'),
@@ -185,6 +233,22 @@ const DashboardHome = ({ user, onNavigateTab }) => {
       </div>
     </motion.div>
 
+    {/* ── Section: Received Ratings & Eligible Completed Transactions ── */}
+    <RatingSummaryCard summary={ratingSummary} loading={loadingRatings} title="Your Farmer Ratings" />
+
+    <PendingRatingsBanner
+      pendingRatings={pendingRatings}
+      loading={loadingRatings}
+      onOpenRate={setRateTarget}
+    />
+
+    <StarRatingModal
+      isOpen={Boolean(rateTarget)}
+      onClose={() => setRateTarget(null)}
+      target={rateTarget}
+      onSuccess={loadRatingData}
+    />
+
     {/* ── Section: Dealer Purchase Requirements ── */}
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -225,6 +289,7 @@ const FarmerDashboard = () => {
       case "dashboard":           return <DashboardHome user={user} onNavigateTab={setActiveTab} />;
       case "profile":             return <FarmerProfileView user={user} onBack={() => setActiveTab("dashboard")} onNavigateTab={setActiveTab} />;
       case "labour-requirements": return <FarmerPostFeed user={user} />;
+      case "transactions":        return <FarmerTransactionsPanel />;
       case "requirements":        return <DealerRequirements />;
       case "labour":              return <HireLabour />;
       case "dealers":             return <ViewDealers />;

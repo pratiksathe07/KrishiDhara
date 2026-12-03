@@ -9,10 +9,12 @@ import DashboardBackground from "../../components/ui/DashboardBackground";
 import ProfileAvatar from "../../components/ProfileAvatar";
 import EditProfileModal from "../../components/EditProfileModal";
 import RequirementModal from "../../components/dealer/RequirementModal";
+import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
 import {
   getDealerRequirements,
   deleteDealerRequirement,
 } from "../../services/dealerService";
+import { getMyRatingSummary } from "../../services/ratingService";
 import {
   User,
   Mail,
@@ -51,6 +53,23 @@ const DealerProfile = () => {
 
   // Delete confirmation state
   const [deletingId, setDeletingId] = useState(null);
+  const [ratingSummary, setRatingSummary] = useState(null);
+  const [loadingRating, setLoadingRating] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    getMyRatingSummary()
+      .then((res) => {
+        if (mounted && res.data?.success) setRatingSummary(res.data.data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (mounted) setLoadingRating(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // Fetch requirements
   const fetchRequirements = useCallback(async () => {
@@ -296,6 +315,9 @@ const DealerProfile = () => {
             )}
           </div>
         </motion.div>
+
+        {/* ── Dealer Rating Summary Card ── */}
+        <RatingSummaryCard summary={ratingSummary} loading={loadingRating} title="Your Received Ratings" />
 
         {/* ── Section 2: My Crop Purchase Requirements ── */}
         <section className="space-y-6">

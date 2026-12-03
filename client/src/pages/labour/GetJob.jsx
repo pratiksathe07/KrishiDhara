@@ -20,6 +20,11 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { getAllLabourRequirements } from "../../services/labourRequirementService";
+import {
+  applyForLabourRequirement,
+  getMyLabourHirings,
+} from "../../services/labourHiringService";
+import InlineStarBadge from "../../components/ratings/InlineStarBadge";
 import { LABOUR_SKILLS } from "../../constants/labourSkills";
 
 const formatTimeAgo = (dateInput) => {
@@ -42,6 +47,8 @@ const GetJob = ({ user }) => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [appliedByReq, setAppliedByReq] = useState({});
+  const [applyingId, setApplyingId] = useState(null);
 
   // Filters
   const [search, setSearch] = useState("");
@@ -53,14 +60,38 @@ const GetJob = ({ user }) => {
 
   const fetchPosts = useCallback(async () => {
     try {
-      const res = await getAllLabourRequirements({ status: "active" });
+      const [res, hireRes] = await Promise.all([
+        getAllLabourRequirements({ status: "active" }),
+        user?.role === "labour" ? getMyLabourHirings() : Promise.resolve(null),
+      ]);
       if (res.data?.success) {
         setPosts(res.data.data.requirements || []);
+      }
+      if (hireRes?.data?.success) {
+        const map = {};
+        for (const h of hireRes.data.data.hirings || []) {
+          const rId = String(h.requirementId?._id || h.requirementId);
+          map[rId] = h.status;
+        }
+        setAppliedByReq(map);
       }
     } catch (err) {
       toast.error(err.message || "Failed to load job posts.");
     }
-  }, []);
+  }, [user?.role]);
+
+  const handleApply = async (requirementId) => {
+    setApplyingId(requirementId);
+    try {
+      const res = await applyForLabourRequirement(requirementId);
+      toast.success(res.data?.message || "Applied successfully!");
+      await fetchPosts();
+    } catch (err) {
+      toast.error(err.message || "Could not apply for job.");
+    } finally {
+      setApplyingId(null);
+    }
+  };
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -311,6 +342,7 @@ const GetJob = ({ user }) => {
                           <h4 className="font-extrabold text-white text-sm truncate">
                             {farmerName}
                           </h4>
+                          <InlineStarBadge ratingSummary={post.farmerRatingSummary} />
                           <span className="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded-full border border-emerald-300">
                             Farmer
                           </span>
@@ -396,8 +428,8 @@ const GetJob = ({ user }) => {
                     </div>
                   </div>
 
-                  {/* Call Farmer Action Button */}
-                  <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+                  {/* Apply + Call Farmer Action Buttons */}
+                  <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                     <div className="text-xs text-white/60 font-medium">
                       {post.location?.gatNo ? (
                         <span>Farm Gat No: {post.location.gatNo}</span>
@@ -406,17 +438,35 @@ const GetJob = ({ user }) => {
                       )}
                     </div>
 
-                    {farmerObj.mobile ? (
-                      <a
-                        href={`tel:${farmerObj.mobile}`}
-                        className="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-extrabold text-xs shadow-lg shadow-primary-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>Call Farmer ({farmerObj.mobile})</span>
-                      </a>
-                    ) : (
-                      <span className="text-xs text-white/45 font-semibold">Contact through app</span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {user?.role === "labour" &&
+                        (appliedByReq[post._id] ? (
+                          <span className="px-3.5 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-primary-200">
+                            Applied: {appliedByReq[post._id]}
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={applyingId === post._id}
+                            onClick={() => handleApply(post._id)}
+                            className="px-4 py-2 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-xs transition cursor-pointer disabled:opacity-50"
+                          >
+                            {applyingId === post._id ? "Applying..." : "Apply for Job"}
+                          </button>
+                        ))}
+
+                      {farmerObj.mobile ? (
+                        <a
+                          href={`tel:${farmerObj.mobile}`}
+                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-extrabold text-xs shadow-lg shadow-primary-500/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>Call Farmer ({farmerObj.mobile})</span>
+                        </a>
+                      ) : (
+                        <span className="text-xs text-white/45 font-semibold">Contact through app</span>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               );
