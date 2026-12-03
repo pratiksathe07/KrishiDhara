@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -31,6 +31,8 @@ const Login = () => {
   const [resending, setResending] = useState(false);
   const [error, setError] = useState("");
   const [cooldown, setCooldown] = useState(0);
+  const verifyingRef = useRef(false);
+  const succeededRef = useRef(false);
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -64,30 +66,45 @@ const Login = () => {
     }
   };
 
-  const handleVerifyOTP = async () => {
-    const otp = otpDigits.join("");
-    if (otp.length !== 6) {
-      setError("Please enter all 6 digits.");
-      return;
-    }
-    setError("");
-    setLoading(true);
-    try {
-      const res = await loginVerifyOTP({ email, otp });
-      const user = res.data.data.user;
-      setAuthUser(user);
-      toast.success(`Welcome back, ${user.firstName}!`);
-      navigate(`/${user.role}/dashboard`, { replace: true });
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handleOtpChange = useCallback((nextDigits) => {
+    setOtpDigits(nextDigits);
+    setError((prev) => (prev ? "" : prev));
+  }, []);
+
+  const handleVerifyOTP = useCallback(
+    async (submittedOtp) => {
+      if (verifyingRef.current || succeededRef.current) return;
+
+      const otp = typeof submittedOtp === "string" ? submittedOtp : otpDigits.join("");
+      if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+        setError("Please enter all 6 digits.");
+        return;
+      }
+
+      verifyingRef.current = true;
+      setError("");
+      setLoading(true);
+      try {
+        const res = await loginVerifyOTP({ email, otp });
+        const user = res.data.data.user;
+        succeededRef.current = true;
+        setAuthUser(user);
+        toast.success(`Welcome back, ${user.firstName}!`);
+        navigate(`/${user.role}/dashboard`, { replace: true });
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        verifyingRef.current = false;
+        setLoading(false);
+      }
+    },
+    [email, navigate, otpDigits, setAuthUser]
+  );
 
   const handleResend = async () => {
     setResending(true);
     setError("");
+    succeededRef.current = false;
     try {
       await loginRequestOTP({ email });
       toast.success("New OTP sent!");
@@ -140,7 +157,14 @@ const Login = () => {
               </form>
             </div>
           ) : (
-            <div className="animate-slide-up">
+            <form
+              className="animate-slide-up"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleVerifyOTP();
+              }}
+              noValidate
+            >
               <h2 className="text-2xl font-bold text-white mb-1 tracking-tight">{t('login.enterOtp')}</h2>
               <div className="flex items-center gap-2 bg-primary-500/15 border border-primary-400/30 rounded-xl px-4 py-3 mb-6 mt-3 shadow-inner">
                 <svg className="h-5 w-5 text-primary-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -153,7 +177,10 @@ const Login = () => {
                 <label className="input-label block text-center mb-3 font-semibold">{t('login.otpLabel')}</label>
                 <OTPInput
                   value={otpDigits}
-                  onChange={setOtpDigits}
+                  onChange={handleOtpChange}
+                  onComplete={handleVerifyOTP}
+                  onEnter={handleVerifyOTP}
+                  autoFocus
                   disabled={loading}
                   error={!!error}
                 />
@@ -161,7 +188,7 @@ const Login = () => {
               </div>
 
               <Button
-                onClick={handleVerifyOTP}
+                type="submit"
                 loading={loading}
                 disabled={otpDigits.join("").length !== 6}
               >
@@ -171,7 +198,12 @@ const Login = () => {
               <div className="flex items-center justify-between mt-6 px-1">
                 <button
                   type="button"
-                  onClick={() => { setLoginStep(1); setError(""); }}
+                  onClick={() => {
+                    setLoginStep(1);
+                    setError("");
+                    setOtpDigits(["", "", "", "", "", ""]);
+                    succeededRef.current = false;
+                  }}
                   className="btn-ghost"
                 >
                   ← {t('login.changeEmail')}
@@ -181,12 +213,12 @@ const Login = () => {
                     {t('login.resendIn')} <span className="font-bold text-white/80 tabular-nums">{cooldown}s</span>
                   </span>
                 ) : (
-                  <button type="button" onClick={handleResend} disabled={resending} className="btn-ghost">
+                  <button type="button" onClick={handleResend} disabled={resending || loading} className="btn-ghost">
                     {resending ? t('login.sending') : t('login.resendOtp')}
                   </button>
                 )}
               </div>
-            </div>
+            </form>
           )}
 
           <div className="mt-8 pt-6 border-t border-white/15">

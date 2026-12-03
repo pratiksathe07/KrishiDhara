@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
 import OTPInput from "../../components/ui/OTPInput";
 import Button from "../../components/ui/Button";
@@ -21,6 +21,8 @@ const RegisterStep2 = ({ step1Data, onSuccess, onBack }) => {
   const [resending, setResending] = useState(false);
   const [error, setError] = useState("");
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN);
+  const verifyingRef = useRef(false);
+  const succeededRef = useRef(false);
 
   // Countdown timer
   useEffect(() => {
@@ -31,27 +33,43 @@ const RegisterStep2 = ({ step1Data, onSuccess, onBack }) => {
 
   const otp = otpDigits.join("");
 
-  const handleVerify = async () => {
-    if (otp.length !== 6) {
-      setError("Please enter all 6 digits.");
-      return;
-    }
-    setError("");
-    setLoading(true);
-    try {
-      const res = await verifyOTP({ email: step1Data.email, otp });
-      toast.success("Email verified successfully!");
-      onSuccess(res.data.data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handleOtpChange = useCallback((nextDigits) => {
+    setOtpDigits(nextDigits);
+    setError((prev) => (prev ? "" : prev));
+  }, []);
+
+  const handleVerify = useCallback(
+    async (submittedOtp) => {
+      if (verifyingRef.current || succeededRef.current) return;
+
+      const candidate = typeof submittedOtp === "string" ? submittedOtp : otp;
+      if (candidate.length !== 6 || !/^\d{6}$/.test(candidate)) {
+        setError("Please enter all 6 digits.");
+        return;
+      }
+
+      verifyingRef.current = true;
+      setError("");
+      setLoading(true);
+      try {
+        const res = await verifyOTP({ email: step1Data.email, otp: candidate });
+        succeededRef.current = true;
+        toast.success("Email verified successfully!");
+        onSuccess(res.data.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        verifyingRef.current = false;
+        setLoading(false);
+      }
+    },
+    [otp, step1Data.email, onSuccess]
+  );
 
   const handleResend = async () => {
     setResending(true);
     setError("");
+    succeededRef.current = false;
     try {
       const payload = {
         firstName: step1Data.firstName,
@@ -91,7 +109,14 @@ const RegisterStep2 = ({ step1Data, onSuccess, onBack }) => {
 
         <StepIndicator currentStep={2} />
 
-        <div className="auth-glass-card mt-6 animate-slide-up">
+        <form
+          className="auth-glass-card mt-6 animate-slide-up"
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleVerify();
+          }}
+          noValidate
+        >
           {/* Email display */}
           <div className="text-center mb-6">
             <div className="inline-flex items-center gap-2 bg-primary-500/15 border border-primary-400/30 rounded-xl px-4 py-2 mb-2 shadow-inner">
@@ -110,7 +135,10 @@ const RegisterStep2 = ({ step1Data, onSuccess, onBack }) => {
             <label className="input-label text-center block mb-3 font-semibold">Enter OTP</label>
             <OTPInput
               value={otpDigits}
-              onChange={setOtpDigits}
+              onChange={handleOtpChange}
+              onComplete={handleVerify}
+              onEnter={handleVerify}
+              autoFocus
               disabled={loading}
               error={!!error}
             />
@@ -121,7 +149,7 @@ const RegisterStep2 = ({ step1Data, onSuccess, onBack }) => {
 
           {/* Verify Button */}
           <Button
-            onClick={handleVerify}
+            type="submit"
             loading={loading}
             disabled={otp.length !== 6}
           >
@@ -147,14 +175,14 @@ const RegisterStep2 = ({ step1Data, onSuccess, onBack }) => {
               <button
                 type="button"
                 onClick={handleResend}
-                disabled={resending}
+                disabled={resending || loading}
                 className="btn-ghost"
               >
                 {resending ? "Sending..." : "Resend OTP"}
               </button>
             )}
           </div>
-        </div>
+        </form>
       </div>
     </AnimatedBackground>
   );
