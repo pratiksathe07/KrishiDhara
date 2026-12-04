@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import DashboardBackground from "../../components/ui/DashboardBackground";
+import DashboardBrand from "../../components/ui/DashboardBrand";
 import { useTranslation } from "react-i18next";
 import { adminService } from "../../services/adminService";
 import {
@@ -214,14 +215,8 @@ const AdminDashboard = () => {
           }`}
         >
           <div className="p-5 flex flex-col h-full">
-            <div className="flex items-center justify-between mb-9 px-1">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/logo.png"
-                  alt="KrishiDhara"
-                  className="h-11 w-auto object-contain drop-shadow-md"
-                />
-              </div>
+            <div className="flex items-center justify-between mb-8 px-1">
+              <DashboardBrand />
               <button
                 type="button"
                 className="lg:hidden text-white/70 hover:text-white p-1"
@@ -278,7 +273,7 @@ const AdminDashboard = () => {
         {/* Main Content */}
         <main className="flex-1 min-w-0 flex flex-col">
           {/* Top Header */}
-          <header className="h-20 flex items-center justify-between px-5 sm:px-8 bg-black/25 backdrop-blur-md border-b border-white/10 sticky top-0 z-30">
+          <header className="h-16 flex items-center justify-between px-5 sm:px-8 bg-black/25 backdrop-blur-md border-b border-white/10 sticky top-0 z-30">
             <div className="flex items-center gap-4">
               <button
                 type="button"

@@ -3,6 +3,7 @@ import { useAuth } from "../../context/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
+import DashboardBrand from "../../components/ui/DashboardBrand";
 import ProfileAvatar from "../../components/ProfileAvatar";
 import ProfileDropdown from "../../components/ProfileDropdown";
 import GetJob from "./GetJob";
@@ -73,14 +74,9 @@ const LabourDashboard = () => {
     <DashboardBackground overlayClassName="bg-gradient-to-br from-[#07110b]/82 via-[#102015]/68 to-[#07110b]/88">
       {/* Header — glassmorphism */}
       <header className="sticky top-0 z-30 backdrop-blur-xl bg-black/35 border-b border-white/15 shadow-lg">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="KrishiDhara Logo" className="h-12 sm:h-14 w-auto object-contain drop-shadow-md" />
-            <span className="hidden sm:inline-block ml-1 text-xs font-bold bg-emerald-100 text-emerald-900 rounded-full px-3 py-1 border border-emerald-300 shadow-sm">
-              {t('register.labour')}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+          <DashboardBrand roleLabel={t('register.labour')} />
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <LanguageSwitcher />
             <ProfileDropdown
               role="labour"
