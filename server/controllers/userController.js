@@ -40,7 +40,7 @@ const getLabours = async (req, res, next) => {
 
     const labours = await User.find(filter)
       .select(
-        "firstName lastName mobile address labourProfile profilePicture createdAt"
+        "firstName lastName email mobile address labourProfile profilePicture createdAt"
       )
       .sort({ createdAt: -1 })
       .lean();

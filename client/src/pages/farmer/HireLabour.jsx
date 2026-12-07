@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getLabours } from "../../services/userService";
+import { getProfileImageUrl } from "../../components/ProfileAvatar";
 import InlineStarBadge from "../../components/ratings/InlineStarBadge";
-import { Search, X, Users, Briefcase, Phone, Star } from "lucide-react";
+import LabourProfileModal from "../../components/farmer/LabourProfileModal";
+import { Search, X, Users, Briefcase, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 // All possible skills (mirrored from server constants)
@@ -33,85 +35,101 @@ const AVATAR_COLORS = [
 const getAvatarColor = (name = "") =>
   AVATAR_COLORS[name.charCodeAt(0) % AVATAR_COLORS.length];
 
-const LabourCard = ({ labour, index }) => {
+const LabourCard = ({ labour, index, onSelect }) => {
   const { t } = useTranslation();
+  const [imgError, setImgError] = useState(false);
+  const fullName = `${labour.firstName || ""} ${labour.lastName || ""}`.trim();
   const initials = `${labour.firstName?.[0] ?? "?"}${labour.lastName?.[0] ?? ""}`.toUpperCase();
   const avatarColor = getAvatarColor(labour.firstName);
+  const photoUrl = getProfileImageUrl(labour.profilePicture);
   const skills = labour.labourProfile?.skills ?? [];
   const exp = labour.labourProfile?.experienceYears;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.35, delay: index * 0.06 }}
-      className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl hover:border-primary-400/45 hover:bg-black/45 hover:-translate-y-1 transition-all duration-300 text-white"
+      transition={{ duration: 0.3, delay: index * 0.04 }}
+      onClick={() => onSelect(labour)}
+      className="h-full flex flex-col justify-between backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl hover:border-primary-400/50 hover:bg-black/45 hover:-translate-y-1 transition-all duration-300 text-white cursor-pointer group"
     >
-      {/* Header row */}
-      <div className="flex items-start gap-4 mb-4">
-        {/* Avatar */}
-        <div className={`flex-shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br ${avatarColor} flex items-center justify-center text-white font-bold text-lg shadow-md`}>
-          {initials}
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-white font-bold text-base truncate">
-              {labour.firstName} {labour.lastName}
-            </h3>
-            <InlineStarBadge ratingSummary={labour.ratingSummary} />
-          </div>
-          {exp !== undefined && (
-            <p className="text-white/65 text-xs mt-0.5 flex items-center gap-1 font-medium">
-              <Briefcase className="w-3.5 h-3.5 text-primary-400" />
-              {exp} {exp === 1 ? t('dashboard.yearExp') : t('dashboard.yearsExp')}
-            </p>
-          )}
-        </div>
-
-        {/* Experience badge */}
-        {exp !== undefined && (
-          <span className="flex-shrink-0 text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-1 rounded-full shadow-sm">
-            {exp}{t('dashboard.yExpShort')}
-          </span>
-        )}
-      </div>
-
-      {/* Skills */}
-      {skills.length > 0 && (
-        <div className="mb-4">
-          <p className="text-white/50 text-xs mb-2 font-bold uppercase tracking-wide">{t('dashboard.skills')}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {skills.slice(0, 6).map((skill) => (
-              <span
-                key={skill}
-                className="text-xs px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white/90 font-medium"
-              >
-                {t(`skills.${skill}`)}
-              </span>
-            ))}
-            {skills.length > 6 && (
-              <span className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/55 font-medium">
-                +{skills.length - 6} more
-              </span>
+      <div>
+        {/* Header row: Photo/Initials, Name, Experience & Rating */}
+        <div className="flex items-start gap-3.5 mb-4">
+          <div
+            className={`flex-shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br ${avatarColor} flex items-center justify-center text-white font-bold text-lg shadow-md overflow-hidden border border-white/15`}
+          >
+            {photoUrl && !imgError ? (
+              <img
+                src={photoUrl}
+                alt={fullName}
+                className="w-full h-full object-cover"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              initials
             )}
           </div>
-        </div>
-      )}
 
-      {/* Contact */}
-      <div className="flex items-center justify-between pt-3 border-t border-white/10">
-        <div className="flex items-center gap-1.5 text-white/75 text-xs font-semibold">
-          <Phone className="w-3.5 h-3.5 text-primary-400" />
-          <span>{labour.mobile}</span>
+          <div className="flex-1 min-w-0">
+            <h3 className="text-white font-bold text-base truncate group-hover:text-primary-300 transition-colors">
+              {fullName}
+            </h3>
+            <div className="flex flex-wrap items-center gap-2 mt-1">
+              {exp !== undefined && (
+                <span className="text-white/70 text-xs flex items-center gap-1 font-medium">
+                  <Briefcase className="w-3.5 h-3.5 text-primary-400 shrink-0" />
+                  {exp} {exp === 1 ? t("dashboard.yearExp") : t("dashboard.yearsExp")}
+                </span>
+              )}
+            </div>
+            <div className="mt-1.5">
+              <InlineStarBadge ratingSummary={labour.ratingSummary} />
+            </div>
+          </div>
         </div>
-        <a
-          href={`tel:${labour.mobile}`}
-          className="text-xs font-bold bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white px-4 py-1.5 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 shadow-md shadow-primary-500/20"
+
+        {/* Main Skills (show only up to 3 skills) */}
+        <div className="mb-4">
+          <p className="text-white/50 text-[11px] mb-2 font-bold uppercase tracking-wide">
+            {t("dashboard.skills")}
+          </p>
+          {skills.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {skills.slice(0, 3).map((skill) => (
+                <span
+                  key={skill}
+                  className="text-xs px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white/90 font-medium"
+                >
+                  {t(`skills.${skill}`, skill)}
+                </span>
+              ))}
+              {skills.length > 3 && (
+                <span className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/60 font-medium">
+                  +{skills.length - 3} more
+                </span>
+              )}
+            </div>
+          ) : (
+            <span className="text-xs text-white/45 italic">No skills added</span>
+          )}
+        </div>
+      </div>
+
+      {/* Footer Action: View Profile */}
+      <div className="pt-3 border-t border-white/10 flex justify-end">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(labour);
+          }}
+          className="w-full text-xs font-bold bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white px-4 py-2 rounded-xl transition-all duration-200 shadow-md shadow-primary-500/20 flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          {t('dashboard.contact')}
-        </a>
+          <Eye className="w-3.5 h-3.5" />
+          <span>View Profile</span>
+        </button>
       </div>
     </motion.div>
   );
@@ -125,6 +143,7 @@ const HireLabour = () => {
   const [selectedSkills, setSelectedSkills] = useState([]);
   const [search, setSearch] = useState("");
   const [showAllSkills, setShowAllSkills] = useState(false);
+  const [selectedLabour, setSelectedLabour] = useState(null);
 
   const fetchLabours = useCallback(async (skills) => {
     setLoading(true);
@@ -319,13 +338,25 @@ const HireLabour = () => {
 
       {!loading && !error && displayed.length > 0 && (
         <AnimatePresence mode="popLayout">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {displayed.map((labour, i) => (
-              <LabourCard key={labour._id} labour={labour} index={i} />
+              <LabourCard
+                key={labour._id}
+                labour={labour}
+                index={i}
+                onSelect={setSelectedLabour}
+              />
             ))}
           </div>
         </AnimatePresence>
       )}
+
+      {/* Detailed Labour Profile Modal */}
+      <LabourProfileModal
+        isOpen={Boolean(selectedLabour)}
+        onClose={() => setSelectedLabour(null)}
+        labour={selectedLabour}
+      />
     </div>
   );
 };
