@@ -14,14 +14,18 @@ import StarRatingModal from "../../components/ratings/StarRatingModal";
 import { getDealerRequirements } from "../../services/dealerService";
 import { getMyRatingSummary, getEligibleRatings } from "../../services/ratingService";
 import { getMyPurchaseTransactions } from "../../services/purchaseTransactionService";
-import { Plus } from "lucide-react";
+import { Plus, MessageCircleQuestion } from "lucide-react";
 
 const getNavItems = (t) => [
   { id: "dashboard", icon: "▦", label: t('dashboard.navDashboard') },
   { id: "post", icon: "📢", label: "Post Crop Need" },
   { id: "deals", icon: "⭐", label: "Deals & Ratings" },
   { id: "profile", icon: "📋", label: "Profile & Registered Crops", href: "/dealer/profile" },
-  { id: "help-support", icon: "🎧", label: "Help & Support" },
+  {
+    id: "help-support",
+    icon: <MessageCircleQuestion className="w-[18px] h-[18px] text-primary-400 shrink-0 block" />,
+    label: "Help & Support",
+  },
 ];
 
 const DealerDashboard = () => {

@@ -16,6 +16,7 @@ import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
 import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
 import StarRatingModal from "../../components/ratings/StarRatingModal";
 import { useTranslation } from "react-i18next";
+import { MessageCircleQuestion } from "lucide-react";
 import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
 import DashboardBrand from "../../components/ui/DashboardBrand";
 import ProfileAvatar from "../../components/ProfileAvatar";
@@ -29,7 +30,11 @@ const getNavItems = (t) => [
   { id: "labour",              icon: "👷", label: t('dashboard.navHireLabour') },
   { id: "requirements",        icon: "📋", label: t('dashboard.dealerRequirements', 'Dealer Requirements') },
   { id: "dealers",             icon: "🏪", label: t('dashboard.navDealers') },
-  { id: "help-support",        icon: "🎧", label: "Help & Support" },
+  {
+    id: "help-support",
+    icon: <MessageCircleQuestion className="w-[18px] h-[18px] text-primary-400 shrink-0 block" />,
+    label: "Help & Support",
+  },
 ];
 
 // ─── Dashboard home tab content ──────────────────────────────────────────────

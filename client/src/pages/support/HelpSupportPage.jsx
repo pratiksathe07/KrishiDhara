@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Headphones,
+  MessageCircleQuestion,
   KeyRound,
   LayoutDashboard,
   UserCog,
@@ -191,7 +191,7 @@ const HelpSupportPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-primary-500/25 border border-primary-400/35 flex items-center justify-center shrink-0">
-              <Headphones className="w-6 h-6 text-primary-300" />
+              <MessageCircleQuestion className="w-6 h-6 text-primary-300" />
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">

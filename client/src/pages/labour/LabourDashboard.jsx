@@ -17,13 +17,17 @@ import DashboardBackground from "../../components/ui/DashboardBackground";
 import { getAllLabourRequirements } from "../../services/labourRequirementService";
 import { getMyRatingSummary, getEligibleRatings } from "../../services/ratingService";
 import { getMyLabourHirings } from "../../services/labourHiringService";
-import { Briefcase, ArrowRight, MapPin, Calendar, Users, Phone } from "lucide-react";
+import { Briefcase, ArrowRight, MapPin, Calendar, Users, Phone, MessageCircleQuestion } from "lucide-react";
 
 const getNavItems = (t) => [
   { id: "dashboard", icon: "🏠", label: t('dashboard.navDashboard') },
   { id: "get-job", icon: "💼", label: t('dashboard.navGetJob', 'Get Job') },
   { id: "my-jobs", icon: "⭐", label: "My Jobs & Ratings" },
-  { id: "help-support", icon: "🎧", label: "Help & Support" },
+  {
+    id: "help-support",
+    icon: <MessageCircleQuestion className="w-[18px] h-[18px] text-primary-400 shrink-0 block" />,
+    label: "Help & Support",
+  },
 ];
 
 const LabourDashboard = () => {
