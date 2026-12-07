@@ -29,7 +29,7 @@ const LabourProfileView = ({ user, onBack, onNavigateTab }) => {
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Navigation Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm text-white/60 font-medium">

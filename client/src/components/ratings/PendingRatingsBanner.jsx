@@ -7,7 +7,7 @@ const PendingRatingsBanner = ({ pendingRatings = [], loading = false, onOpenRate
   if (loading) return null;
 
   return (
-    <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white">
+    <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white h-full flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
           <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
@@ -21,11 +21,11 @@ const PendingRatingsBanner = ({ pendingRatings = [], loading = false, onOpenRate
       </div>
 
       {pendingRatings.length === 0 ? (
-        <p className="text-xs text-white/60 bg-white/5 border border-white/10 rounded-xl p-3.5">
+        <div className="flex-1 flex items-center text-xs text-white/60 bg-white/5 border border-white/10 rounded-xl p-4">
           You have no unrated completed transactions right now. Ratings become available once both parties confirm completion.
-        </p>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {pendingRatings.map((item) => (
             <div
               key={`${item.transactionType}:${item.transactionId}`}

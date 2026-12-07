@@ -68,12 +68,12 @@ const DealerTransactionsPanel = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="backdrop-blur-xl bg-gradient-to-r from-indigo-900/55 via-slate-800/55 to-emerald-950/45 border border-indigo-300/20 rounded-2xl p-6 text-white shadow-xl flex flex-wrap items-center justify-between gap-4"
+        className="backdrop-blur-xl bg-gradient-to-r from-indigo-900/55 via-slate-800/55 to-emerald-950/45 border border-indigo-300/20 rounded-2xl p-5 text-white shadow-xl flex flex-wrap items-center justify-between gap-4"
       >
         <div>
           <h1 className="text-xl sm:text-2xl font-bold">Purchase Deals &amp; Ratings</h1>
@@ -92,18 +92,22 @@ const DealerTransactionsPanel = () => {
         </button>
       </motion.div>
 
-      {/* Dealer Received Ratings */}
-      <RatingSummaryCard summary={ratingSummary} loading={loading} title="Your Dealer Rating Summary" />
-
-      {/* Eligible Unrated Purchases */}
-      <PendingRatingsBanner
-        pendingRatings={pendingRatings}
-        loading={loading}
-        onOpenRate={setRateTarget}
-      />
+      {/* Dealer Received Ratings & Eligible Unrated Purchases */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        <div className="xl:col-span-7">
+          <RatingSummaryCard summary={ratingSummary} loading={loading} title="Your Dealer Rating Summary" />
+        </div>
+        <div className="xl:col-span-5">
+          <PendingRatingsBanner
+            pendingRatings={pendingRatings}
+            loading={loading}
+            onOpenRate={setRateTarget}
+          />
+        </div>
+      </div>
 
       {/* Crop Purchase Transactions List */}
-      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl text-white space-y-4">
+      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Package className="w-5 h-5 text-primary-400" />

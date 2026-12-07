@@ -76,7 +76,7 @@ const LabourDashboard = () => {
     <DashboardBackground overlayClassName="bg-gradient-to-br from-[#07110b]/82 via-[#102015]/68 to-[#07110b]/88">
       {/* Header — glassmorphism */}
       <header className="sticky top-0 z-30 backdrop-blur-xl bg-black/35 border-b border-white/15 shadow-lg">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
           <DashboardBrand roleLabel={t('register.labour')} />
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <LanguageSwitcher />
@@ -94,9 +94,9 @@ const LabourDashboard = () => {
       </header>
 
       {/* Page body */}
-      <div className="relative z-10 flex flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 gap-6">
+      <div className="relative z-10 flex flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 gap-5">
         {/* Sidebar — floating glass card */}
-        <aside className="hidden md:flex flex-col w-56 shrink-0 gap-1.5 backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-3 h-fit shadow-xl sticky top-24">
+        <aside className="hidden md:flex flex-col w-56 shrink-0 gap-1.5 backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-3 h-fit shadow-xl sticky top-20">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -189,14 +189,14 @@ const LabourDashboard = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-6"
+                className="space-y-4"
               >
                 {/* Welcome banner — agricultural glass gradient */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
-                  className="relative overflow-hidden rounded-2xl backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-amber-900/45 p-6 sm:p-7 text-white shadow-xl border border-emerald-400/25"
+                  className="relative overflow-hidden rounded-2xl backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-amber-900/45 p-5 sm:p-6 text-white shadow-xl border border-emerald-400/25"
                 >
                   <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary-400/10 rounded-full blur-2xl pointer-events-none" />
                   <div className="relative z-10">
@@ -209,8 +209,8 @@ const LabourDashboard = () => {
                   </div>
                 </motion.div>
 
-                {/* Stats grid — glass cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {/* Stats grid — balanced 3-column glass cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {[
                     {
                       icon: "💼",
@@ -265,17 +265,22 @@ const LabourDashboard = () => {
                 </div>
 
                 {/* Ratings Summary & Eligible Unrated Jobs */}
-                <RatingSummaryCard
-                  summary={ratingSummary}
-                  loading={loadingRatings}
-                  title="Your Worker Ratings"
-                />
-
-                <PendingRatingsBanner
-                  pendingRatings={pendingRatings}
-                  loading={loadingRatings}
-                  onOpenRate={setRateTarget}
-                />
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+                  <div className="xl:col-span-7">
+                    <RatingSummaryCard
+                      summary={ratingSummary}
+                      loading={loadingRatings}
+                      title="Your Worker Ratings"
+                    />
+                  </div>
+                  <div className="xl:col-span-5">
+                    <PendingRatingsBanner
+                      pendingRatings={pendingRatings}
+                      loading={loadingRatings}
+                      onOpenRate={setRateTarget}
+                    />
+                  </div>
+                </div>
 
                 <StarRatingModal
                   isOpen={Boolean(rateTarget)}
@@ -342,9 +347,9 @@ const LabourDashboard = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
-                  className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl"
+                  className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <h2 className="text-base font-bold text-white">{t('dashboard.yourProfile')}</h2>
                     <button
                       type="button"
@@ -370,14 +375,14 @@ const LabourDashboard = () => {
                     </div>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm">
                     <div>
                       <p className="text-white/55 text-xs font-semibold mb-0.5">{t('dashboard.fullName')}</p>
-                      <p className="font-semibold text-white">{user?.firstName} {user?.lastName}</p>
+                      <p className="font-semibold text-white truncate">{user?.firstName} {user?.lastName}</p>
                     </div>
                     <div>
                       <p className="text-white/55 text-xs font-semibold mb-0.5">{t('login.emailLabel')}</p>
-                      <p className="font-semibold text-white">{user?.email}</p>
+                      <p className="font-semibold text-white truncate">{user?.email}</p>
                     </div>
                     <div>
                       <p className="text-white/55 text-xs font-semibold mb-0.5">{t('register.mobileNumber')}</p>
@@ -391,7 +396,7 @@ const LabourDashboard = () => {
                             {user.labourProfile.experienceYears} {user.labourProfile.experienceYears === 1 ? t('dashboard.yearExp') : t('dashboard.yearsExp')}
                           </p>
                         </div>
-                        <div className="sm:col-span-2">
+                        <div className="sm:col-span-2 lg:col-span-4 pt-2 border-t border-white/10">
                           <p className="text-white/55 text-xs font-semibold mb-1.5">{t('dashboard.skills')}</p>
                           <div className="flex flex-wrap gap-2">
                             {user.labourProfile.skills.length > 0

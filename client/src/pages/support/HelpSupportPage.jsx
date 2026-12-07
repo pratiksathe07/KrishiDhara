@@ -181,7 +181,7 @@ const HelpSupportPage = () => {
   };
 
   return (
-    <div className="space-y-6 text-white">
+    <div className="space-y-4 text-white">
       {/* Header Banner */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -243,7 +243,7 @@ const HelpSupportPage = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           {CATEGORY_CARDS.map((cat) => {
             const Icon = cat.icon;
             const isSelected = selectedCategory === cat.id;

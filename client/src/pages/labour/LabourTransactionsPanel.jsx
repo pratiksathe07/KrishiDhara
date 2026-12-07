@@ -66,12 +66,12 @@ const LabourTransactionsPanel = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-amber-900/45 border border-emerald-400/25 rounded-2xl p-6 text-white shadow-xl flex flex-wrap items-center justify-between gap-4"
+        className="backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-amber-900/45 border border-emerald-400/25 rounded-2xl p-5 text-white shadow-xl flex flex-wrap items-center justify-between gap-4"
       >
         <div>
           <h1 className="text-xl sm:text-2xl font-bold">My Jobs &amp; Ratings</h1>
@@ -90,18 +90,22 @@ const LabourTransactionsPanel = () => {
         </button>
       </motion.div>
 
-      {/* Worker Received Ratings */}
-      <RatingSummaryCard summary={ratingSummary} loading={loading} title="Your Worker Rating Summary" />
-
-      {/* Eligible Unrated Jobs */}
-      <PendingRatingsBanner
-        pendingRatings={pendingRatings}
-        loading={loading}
-        onOpenRate={setRateTarget}
-      />
+      {/* Worker Received Ratings & Eligible Unrated Jobs */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        <div className="xl:col-span-7">
+          <RatingSummaryCard summary={ratingSummary} loading={loading} title="Your Worker Rating Summary" />
+        </div>
+        <div className="xl:col-span-5">
+          <PendingRatingsBanner
+            pendingRatings={pendingRatings}
+            loading={loading}
+            onOpenRate={setRateTarget}
+          />
+        </div>
+      </div>
 
       {/* Hiring Applications & Work Completion List */}
-      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl text-white space-y-4">
+      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-primary-400" />

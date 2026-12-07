@@ -73,9 +73,9 @@ const DealerDashboard = () => {
       <DealerHeader showBackToDashboard={false} />
 
       {/* Page body */}
-      <div className="relative z-10 flex flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 gap-6">
+      <div className="relative z-10 flex flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 gap-5">
         {/* Sidebar — floating glass card matching Reference Screenshot 2 */}
-        <aside className="hidden md:flex flex-col w-56 shrink-0 gap-1.5 backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-3 h-fit shadow-xl sticky top-24">
+        <aside className="hidden md:flex flex-col w-56 shrink-0 gap-1.5 backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-3 h-fit shadow-xl sticky top-20">
           {navItems.map((item) => {
             if (item.href) {
               return (
@@ -178,14 +178,14 @@ const DealerDashboard = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-5"
+                className="space-y-4"
               >
                 {/* Welcome banner — Matching Reference Screenshot 2 */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
-                  className="relative overflow-hidden rounded-2xl backdrop-blur-xl bg-gradient-to-r from-indigo-900/55 via-slate-800/55 to-emerald-950/45 border border-indigo-300/20 p-6 text-white shadow-xl"
+                  className="relative overflow-hidden rounded-2xl backdrop-blur-xl bg-gradient-to-r from-indigo-900/55 via-slate-800/55 to-emerald-950/45 border border-indigo-300/20 p-5 sm:p-6 text-white shadow-xl"
                 >
                   <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -207,8 +207,8 @@ const DealerDashboard = () => {
                   </div>
                 </motion.div>
 
-                {/* Stats grid — glass cards matching Reference Screenshot 2 */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {/* Stats grid — balanced 4-column glass cards */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     {
                       icon: "🛒",
@@ -226,6 +226,12 @@ const DealerDashboard = () => {
                       action: "Manage Deals →",
                     },
                     {
+                      icon: "📦",
+                      label: t('dashboard.products'),
+                      value: String(user?.dealerProfile?.products?.length || "0"),
+                      onClick: () => setActiveTab("post"),
+                    },
+                    {
                       icon: "⭐",
                       label: "Average Rating",
                       value: ratingSummary?.totalRatings
@@ -239,9 +245,9 @@ const DealerDashboard = () => {
                       key={stat.label}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: i * 0.1 }}
+                      transition={{ duration: 0.4, delay: i * 0.08 }}
                       onClick={stat.onClick}
-                      className={`backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 flex flex-col gap-2 shadow-xl transition-all duration-300 ${
+                      className={`backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col gap-2 shadow-xl transition-all duration-300 ${
                         stat.onClick
                           ? "hover:border-primary-400/45 hover:bg-black/45 hover:scale-[1.02] cursor-pointer"
                           : "cursor-default hover:bg-black/45"
@@ -258,35 +264,35 @@ const DealerDashboard = () => {
                       <p className="text-2xl font-bold text-white">
                         {stat.value}
                       </p>
-                      <p className="text-sm text-white/65 font-medium">{stat.label}</p>
+                      <p className="text-xs sm:text-sm text-white/65 font-medium">{stat.label}</p>
                     </motion.div>
                   ))}
                 </div>
 
-                {/* Profile info — glass card matching Reference Screenshot 2 */}
+                {/* Profile info — balanced multi-column glass card */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl"
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <h2 className="text-base font-semibold text-white">{t('dashboard.yourProfile')}</h2>
                     <Link
                       to="/dealer/profile"
                       className="text-xs text-primary-300 hover:text-white bg-primary-500/20 hover:bg-primary-500/35 px-3.5 py-1.5 rounded-xl border border-primary-400/30 transition flex items-center gap-1.5 font-semibold"
                     >
-                      <span>Manage Products & Profile →</span>
+                      <span>Manage Products &amp; Profile →</span>
                     </Link>
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm">
                     <div>
                       <p className="text-white/55 text-xs mb-0.5">{t('dashboard.fullName')}</p>
-                      <p className="font-medium text-white">{user?.firstName} {user?.lastName}</p>
+                      <p className="font-medium text-white truncate">{user?.firstName} {user?.lastName}</p>
                     </div>
                     <div>
                       <p className="text-white/55 text-xs mb-0.5">{t('login.emailLabel')}</p>
-                      <p className="font-medium text-white">{user?.email}</p>
+                      <p className="font-medium text-white truncate">{user?.email}</p>
                     </div>
                     <div>
                       <p className="text-white/55 text-xs mb-0.5">{t('register.mobileNumber')}</p>
@@ -294,10 +300,10 @@ const DealerDashboard = () => {
                     </div>
                     <div>
                       <p className="text-white/55 text-xs mb-0.5">{t('dashboard.address')}</p>
-                      <p className="font-medium text-white">{user?.address || "—"}</p>
+                      <p className="font-medium text-white truncate">{user?.address || "—"}</p>
                     </div>
                     {user?.dealerProfile && user.dealerProfile.products.length > 0 && (
-                      <div className="sm:col-span-2">
+                      <div className="sm:col-span-2 lg:col-span-4 pt-2 border-t border-white/10">
                         <p className="text-white/55 text-xs mb-2">{t('dashboard.products')}</p>
                         <div className="flex flex-wrap gap-2">
                           {user.dealerProfile.products.map((p) => (
@@ -310,17 +316,22 @@ const DealerDashboard = () => {
                 </motion.div>
 
                 {/* Dealer Ratings Summary & Eligible Pending Ratings */}
-                <RatingSummaryCard
-                  summary={ratingSummary}
-                  loading={loadingRatings}
-                  title="Your Dealer Ratings"
-                />
-
-                <PendingRatingsBanner
-                  pendingRatings={pendingRatings}
-                  loading={loadingRatings}
-                  onOpenRate={setRateTarget}
-                />
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+                  <div className="xl:col-span-7">
+                    <RatingSummaryCard
+                      summary={ratingSummary}
+                      loading={loadingRatings}
+                      title="Your Dealer Ratings"
+                    />
+                  </div>
+                  <div className="xl:col-span-5">
+                    <PendingRatingsBanner
+                      pendingRatings={pendingRatings}
+                      loading={loadingRatings}
+                      onOpenRate={setRateTarget}
+                    />
+                  </div>
+                </div>
 
                 <StarRatingModal
                   isOpen={Boolean(rateTarget)}

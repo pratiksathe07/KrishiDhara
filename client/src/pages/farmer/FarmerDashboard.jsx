@@ -92,13 +92,13 @@ const DashboardHome = ({ user, onNavigateTab }) => {
   }, []);
 
   return (
-  <div className="space-y-6">
+  <div className="space-y-4">
     {/* Welcome banner — agricultural emerald glass gradient */}
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="relative overflow-hidden backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-teal-900/60 border border-emerald-400/25 rounded-2xl p-6 sm:p-7 text-white shadow-xl"
+      className="relative overflow-hidden backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-teal-900/60 border border-emerald-400/25 rounded-2xl p-5 sm:p-6 text-white shadow-xl"
     >
       <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary-400/10 rounded-full blur-2xl pointer-events-none" />
       <div className="relative z-10">
@@ -112,7 +112,7 @@ const DashboardHome = ({ user, onNavigateTab }) => {
     </motion.div>
 
     {/* Stats grid */}
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {[
         {
           icon: "📢",
@@ -171,9 +171,9 @@ const DashboardHome = ({ user, onNavigateTab }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.25 }}
-      className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl"
+      className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl"
     >
-      <div className="flex items-center justify-between gap-2 mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 className="text-base font-semibold text-white">{t('dashboard.yourProfile')}</h2>
         <button
           type="button"
@@ -199,7 +199,7 @@ const DashboardHome = ({ user, onNavigateTab }) => {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-sm">
         <div>
           <p className="text-white/55 text-xs mb-0.5">{t('dashboard.fullName')}</p>
           <p className="font-medium text-white">{user?.firstName} {user?.lastName}</p>
@@ -237,13 +237,18 @@ const DashboardHome = ({ user, onNavigateTab }) => {
     </motion.div>
 
     {/* ── Section: Received Ratings & Eligible Completed Transactions ── */}
-    <RatingSummaryCard summary={ratingSummary} loading={loadingRatings} title="Your Farmer Ratings" />
-
-    <PendingRatingsBanner
-      pendingRatings={pendingRatings}
-      loading={loadingRatings}
-      onOpenRate={setRateTarget}
-    />
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+      <div className="xl:col-span-7">
+        <RatingSummaryCard summary={ratingSummary} loading={loadingRatings} title="Your Farmer Ratings" />
+      </div>
+      <div className="xl:col-span-5">
+        <PendingRatingsBanner
+          pendingRatings={pendingRatings}
+          loading={loadingRatings}
+          onOpenRate={setRateTarget}
+        />
+      </div>
+    </div>
 
     <StarRatingModal
       isOpen={Boolean(rateTarget)}
@@ -305,7 +310,7 @@ const FarmerDashboard = () => {
     <DashboardBackground>
       {/* Header — glassmorphism */}
       <header className="sticky top-0 z-30 backdrop-blur-xl bg-black/35 border-b border-white/15 shadow-lg">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
           <DashboardBrand roleLabel={t('register.farmer')} />
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <LanguageSwitcher />
@@ -323,9 +328,9 @@ const FarmerDashboard = () => {
       </header>
 
       {/* Page body */}
-      <div className="relative z-10 flex flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 gap-6">
+      <div className="relative z-10 flex flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 gap-5">
         {/* Sidebar — floating glass card */}
-        <aside className="hidden md:flex flex-col w-56 shrink-0 gap-1.5 backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-3 h-fit shadow-xl sticky top-24">
+        <aside className="hidden md:flex flex-col w-56 shrink-0 gap-1.5 backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-3 h-fit shadow-xl sticky top-20">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (

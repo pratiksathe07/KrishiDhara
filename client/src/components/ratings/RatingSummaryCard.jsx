@@ -12,8 +12,8 @@ const RatingSummaryCard = ({ summary, loading = false, title = "Received Ratings
 
   if (loading) {
     return (
-      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl text-white">
-        <h2 className="text-base font-bold text-white mb-3">{title}</h2>
+      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white h-full flex flex-col justify-center">
+        <h2 className="text-base font-bold text-white mb-2">{title}</h2>
         <div className="h-24 flex items-center justify-center text-xs text-white/55 font-medium animate-pulse">
           Loading rating statistics...
         </div>
@@ -22,7 +22,7 @@ const RatingSummaryCard = ({ summary, loading = false, title = "Received Ratings
   }
 
   return (
-    <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl text-white">
+    <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white h-full flex flex-col justify-between">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <Star className="w-4 h-4 text-amber-400 fill-amber-400" />

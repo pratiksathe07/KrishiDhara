@@ -295,7 +295,7 @@ const FarmerPostFeed = ({ user }) => {
   const authorInitials = `${user?.firstName?.[0] || "F"}${user?.lastName?.[0] || ""}`.toUpperCase();
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5">
+    <div className="w-full space-y-4">
       {/* ── Post Composer ── */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -609,7 +609,7 @@ const FarmerPostFeed = ({ user }) => {
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <AnimatePresence>
             {filteredPosts.map((post) => {
               const isOwner =

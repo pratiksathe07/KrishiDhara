@@ -78,12 +78,12 @@ const FarmerTransactionsPanel = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-teal-900/60 border border-emerald-400/25 rounded-2xl p-6 text-white shadow-xl flex flex-wrap items-center justify-between gap-4"
+        className="backdrop-blur-xl bg-gradient-to-r from-emerald-900/65 via-green-800/50 to-teal-900/60 border border-emerald-400/25 rounded-2xl p-5 text-white shadow-xl flex flex-wrap items-center justify-between gap-4"
       >
         <div>
           <h1 className="text-xl sm:text-2xl font-bold">Work &amp; Deal Completions • Ratings</h1>
@@ -102,18 +102,22 @@ const FarmerTransactionsPanel = () => {
         </button>
       </motion.div>
 
-      {/* Farmer Received Ratings */}
-      <RatingSummaryCard summary={ratingSummary} loading={loading} title="Your Farmer Rating Summary" />
-
-      {/* Pending Eligible Ratings */}
-      <PendingRatingsBanner
-        pendingRatings={pendingRatings}
-        loading={loading}
-        onOpenRate={setRateTarget}
-      />
+      {/* Farmer Received Ratings & Pending Eligible Ratings */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        <div className="xl:col-span-7">
+          <RatingSummaryCard summary={ratingSummary} loading={loading} title="Your Farmer Rating Summary" />
+        </div>
+        <div className="xl:col-span-5">
+          <PendingRatingsBanner
+            pendingRatings={pendingRatings}
+            loading={loading}
+            onOpenRate={setRateTarget}
+          />
+        </div>
+      </div>
 
       {/* Section A: Labour Hiring Applications & Mutual Work Completion */}
-      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-6 shadow-xl text-white space-y-4">
+      <div className="backdrop-blur-xl bg-black/35 border border-white/15 rounded-2xl p-5 shadow-xl text-white space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-primary-400" />
