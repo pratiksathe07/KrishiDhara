@@ -177,7 +177,7 @@ const AdminDashboard = () => {
     { id: "overview", label: "Dashboard", icon: TrendingUp },
     { id: "ratings", label: "Rating Statistics", icon: Star },
     { id: "users", label: "User Management", icon: Users },
-    { id: "complaints", label: "Reports & Complaints", icon: MessageSquareWarning },
+    { id: "complaints", label: "Complaint Management", icon: MessageSquareWarning },
     { id: "settings", label: "System Settings", icon: Settings },
   ];
 
@@ -194,7 +194,7 @@ const AdminDashboard = () => {
       : activeTab === "users"
       ? "User Management"
       : activeTab === "complaints"
-      ? "Reports & Complaints"
+      ? "Complaint Management"
       : "System Settings";
 
   return (

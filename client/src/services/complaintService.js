@@ -41,6 +41,14 @@ export const complaintService = {
   },
 
   /**
+   * Fetch complaints submitted by the currently logged-in user
+   */
+  getMyComplaints: async () => {
+    const response = await api.get("/complaints/my");
+    return response.data;
+  },
+
+  /**
    * Delete an individual complaint/report
    * @param {string} id - Complaint ID
    */

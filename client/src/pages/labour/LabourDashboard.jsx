@@ -9,6 +9,7 @@ import ProfileDropdown from "../../components/ProfileDropdown";
 import GetJob from "./GetJob";
 import LabourProfileView from "./LabourProfileView";
 import LabourTransactionsPanel from "./LabourTransactionsPanel";
+import HelpSupportPage from "../support/HelpSupportPage";
 import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
 import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
 import StarRatingModal from "../../components/ratings/StarRatingModal";
@@ -22,6 +23,7 @@ const getNavItems = (t) => [
   { id: "dashboard", icon: "🏠", label: t('dashboard.navDashboard') },
   { id: "get-job", icon: "💼", label: t('dashboard.navGetJob', 'Get Job') },
   { id: "my-jobs", icon: "⭐", label: "My Jobs & Ratings" },
+  { id: "help-support", icon: "🎧", label: "Help & Support" },
 ];
 
 const LabourDashboard = () => {
@@ -169,6 +171,16 @@ const LabourDashboard = () => {
                 transition={{ duration: 0.25 }}
               >
                 <LabourTransactionsPanel />
+              </motion.div>
+            ) : activeTab === "help-support" ? (
+              <motion.div
+                key="help-support"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <HelpSupportPage />
               </motion.div>
             ) : (
               <motion.div

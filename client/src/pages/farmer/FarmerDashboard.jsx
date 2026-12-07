@@ -11,6 +11,7 @@ import { getMyLabourHirings } from "../../services/labourHiringService";
 import FarmerPostFeed from "./FarmerPostFeed";
 import FarmerProfileView from "./FarmerProfileView";
 import FarmerTransactionsPanel from "./FarmerTransactionsPanel";
+import HelpSupportPage from "../support/HelpSupportPage";
 import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
 import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
 import StarRatingModal from "../../components/ratings/StarRatingModal";
@@ -28,6 +29,7 @@ const getNavItems = (t) => [
   { id: "labour",              icon: "👷", label: t('dashboard.navHireLabour') },
   { id: "requirements",        icon: "📋", label: t('dashboard.dealerRequirements', 'Dealer Requirements') },
   { id: "dealers",             icon: "🏪", label: t('dashboard.navDealers') },
+  { id: "help-support",        icon: "🎧", label: "Help & Support" },
 ];
 
 // ─── Dashboard home tab content ──────────────────────────────────────────────
@@ -294,6 +296,7 @@ const FarmerDashboard = () => {
       case "requirements":        return <DealerRequirements />;
       case "labour":              return <HireLabour />;
       case "dealers":             return <ViewDealers />;
+      case "help-support":        return <HelpSupportPage />;
       default:                    return <DashboardHome user={user} onNavigateTab={setActiveTab} />;
     }
   };

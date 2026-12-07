@@ -7,6 +7,7 @@ import DealerHeader from "../../components/dealer/DealerHeader";
 import DashboardBackground from "../../components/ui/DashboardBackground";
 import DealerPostFeed from "./DealerPostFeed";
 import DealerTransactionsPanel from "./DealerTransactionsPanel";
+import HelpSupportPage from "../support/HelpSupportPage";
 import RatingSummaryCard from "../../components/ratings/RatingSummaryCard";
 import PendingRatingsBanner from "../../components/ratings/PendingRatingsBanner";
 import StarRatingModal from "../../components/ratings/StarRatingModal";
@@ -20,6 +21,7 @@ const getNavItems = (t) => [
   { id: "post", icon: "📢", label: "Post Crop Need" },
   { id: "deals", icon: "⭐", label: "Deals & Ratings" },
   { id: "profile", icon: "📋", label: "Profile & Registered Crops", href: "/dealer/profile" },
+  { id: "help-support", icon: "🎧", label: "Help & Support" },
 ];
 
 const DealerDashboard = () => {
@@ -158,6 +160,16 @@ const DealerDashboard = () => {
                 transition={{ duration: 0.25 }}
               >
                 <DealerTransactionsPanel />
+              </motion.div>
+            ) : activeTab === "help-support" ? (
+              <motion.div
+                key="help-support"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <HelpSupportPage />
               </motion.div>
             ) : (
               <motion.div
