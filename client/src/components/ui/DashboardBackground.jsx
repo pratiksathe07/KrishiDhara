@@ -11,7 +11,7 @@ const DashboardBackground = ({
   className = "",
 }) => {
   return (
-    <div className={`min-h-screen flex flex-col relative overflow-x-hidden bg-[#0a140d] text-white font-sans ${className}`}>
+    <div className={`min-h-screen flex flex-col relative overflow-x-clip bg-[#0a140d] text-white font-sans ${className}`}>
       {/* Agricultural Field Landscape Background with slow zoom */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div

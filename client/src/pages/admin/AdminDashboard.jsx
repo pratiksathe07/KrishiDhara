@@ -210,12 +210,12 @@ const AdminDashboard = () => {
 
         {/* Sidebar — Reference Screenshot 1 Style */}
         <aside
-          className={`fixed lg:static top-0 left-0 h-screen lg:h-auto lg:min-h-screen w-64 shrink-0 bg-black/60 backdrop-blur-xl border-r border-white/10 transition-transform duration-300 z-50 ${
+          className={`fixed lg:sticky top-0 left-0 h-screen w-64 shrink-0 bg-black/60 backdrop-blur-xl border-r border-white/10 transition-transform duration-300 z-50 ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
         >
-          <div className="p-5 flex flex-col h-full">
-            <div className="flex items-center justify-between mb-8 px-1">
+          <div className="p-4 flex flex-col h-full overflow-hidden">
+            <div className="flex items-center justify-between mb-5 px-1 shrink-0">
               <DashboardBrand />
               <button
                 type="button"
@@ -227,7 +227,7 @@ const AdminDashboard = () => {
               </button>
             </div>
 
-            <nav className="flex-1 space-y-2">
+            <nav className="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -236,36 +236,36 @@ const AdminDashboard = () => {
                     key={item.id}
                     type="button"
                     onClick={() => selectTab(item.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all cursor-pointer text-left ${
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer text-left ${
                       isActive
                         ? "bg-white/15 text-primary-400 border border-white/10 shadow-md"
                         : "text-white/75 hover:bg-white/10 hover:text-white"
                     }`}
                   >
-                    <Icon size={20} />
-                    <span>{item.label}</span>
+                    <Icon size={18} className="shrink-0" />
+                    <span className="truncate">{item.label}</span>
                   </button>
                 );
               })}
             </nav>
 
-            {/* Bottom Admin Badge & Red Logout */}
-            <div className="mt-auto border-t border-white/10 pt-5 space-y-3">
-              <div className="px-4 py-3 bg-black/35 rounded-xl border border-white/10">
-                <p className="text-sm font-bold text-white">Admin</p>
+            {/* Bottom Red Logout & Admin Badge — always visible inside viewport */}
+            <div className="shrink-0 mt-3 border-t border-white/10 pt-3.5 space-y-2.5">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-sm font-semibold transition-all shadow-lg shadow-red-500/20 cursor-pointer"
+              >
+                <LogOut size={18} />
+                <span>Logout</span>
+              </button>
+              <div className="px-3.5 py-2.5 bg-black/35 rounded-xl border border-white/10">
+                <p className="text-xs font-bold text-white">Admin</p>
                 <p className="text-xs text-white/60 truncate mt-0.5">
                   {authUser?.firstName} {authUser?.lastName}
                 </p>
                 <p className="text-[11px] text-white/45 truncate">{authUser?.email}</p>
               </div>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-2.5 px-4 py-3 bg-red-500 hover:bg-red-600 text-white rounded-xl font-semibold transition-all shadow-lg shadow-red-500/20 cursor-pointer"
-              >
-                <LogOut size={18} />
-                <span>Logout</span>
-              </button>
             </div>
           </div>
         </aside>
