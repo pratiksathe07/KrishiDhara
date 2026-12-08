@@ -53,7 +53,7 @@ const Home = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#0a140d] overflow-hidden text-white font-sans">
+    <div className="relative min-h-screen bg-[#0a140d] overflow-x-clip text-white font-sans">
       {/* Full-Screen Agricultural Landscape Background with slow zoom */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -66,74 +66,60 @@ const Home = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#07110b]/82 via-[#102015]/68 to-[#07110b]/92" />
       </div>
 
-      {/* Content wrapper */}
-      <div className="relative z-10 flex flex-col min-h-screen">
-        {/* Glassmorphism Navbar */}
-        <header className="w-full h-[76px] bg-black/35 backdrop-blur-xl border-b border-white/15 sticky top-0 z-30 shadow-lg flex items-center">
-          <nav className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7 }}
-              className="flex items-center gap-3 shrink-0"
-            >
-              <Link to="/" className="flex items-center">
-                <img
-                  src="/logo.png"
-                  alt="KrishiDhara Logo"
-                  className="h-12 sm:h-14 w-auto object-contain drop-shadow-lg"
-                />
+      {/* Fixed Glassmorphism Navbar */}
+      <header className="fixed top-0 left-0 right-0 w-full h-[68px] bg-black/40 backdrop-blur-xl border-b border-white/15 z-40 shadow-lg flex items-center">
+        <nav className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 shrink-0">
+            <Link to="/" className="flex items-center">
+              <img
+                src="/logo.png"
+                alt="KrishiDhara Logo"
+                className="h-8 sm:h-10 w-auto object-contain drop-shadow-lg"
+              />
+            </Link>
+          </div>
+
+          <div className="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary-400/35 bg-primary-900/40 backdrop-blur-md shadow-inner whitespace-nowrap">
+            <Leaf className="w-4 h-4 text-primary-400" />
+            <span className="text-xs font-semibold text-primary-200 tracking-wide uppercase">
+              {t("home.navTagline")}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <LanguageSwitcher />
+            {isAuthenticated ? (
+              <Link
+                to={`/${role}/dashboard`}
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-semibold text-sm transition-all shadow-glow hover:scale-105 active:scale-95 flex items-center gap-2"
+              >
+                {t("home.dashboard")} <ArrowRight className="w-4 h-4" />
               </Link>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              initial="hidden"
-              animate="show"
-              className="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary-400/35 bg-primary-900/40 backdrop-blur-md shadow-inner whitespace-nowrap"
-            >
-              <Leaf className="w-4 h-4 text-primary-400" />
-              <span className="text-xs font-semibold text-primary-200 tracking-wide uppercase">
-                {t("home.navTagline")}
-              </span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7 }}
-              className="flex items-center gap-2.5 sm:gap-3"
-            >
-              <LanguageSwitcher />
-              {isAuthenticated ? (
+            ) : (
+              <>
                 <Link
-                  to={`/${role}/dashboard`}
-                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-semibold text-sm transition-all shadow-glow hover:scale-105 active:scale-95 flex items-center gap-2"
+                  to="/login"
+                  className="px-4 sm:px-5 py-2 rounded-full text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all text-sm font-medium backdrop-blur-sm"
                 >
-                  {t("home.dashboard")} <ArrowRight className="w-4 h-4" />
+                  {t("home.login")}
                 </Link>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    className="px-4 sm:px-5 py-2 rounded-full text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all text-sm font-medium backdrop-blur-sm"
-                  >
-                    {t("home.login")}
-                  </Link>
-                  <Link
-                    to="/register"
-                    className="px-5 py-2 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white text-sm font-semibold transition-all shadow-glow hover:scale-105 active:scale-95 flex items-center gap-1.5"
-                  >
-                    {t("home.getStarted")}
-                  </Link>
-                </>
-              )}
-            </motion.div>
-          </nav>
-        </header>
+                <Link
+                  to="/register"
+                  className="px-5 py-2 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white text-sm font-semibold transition-all shadow-glow hover:scale-105 active:scale-95 flex items-center gap-1.5"
+                >
+                  {t("home.getStarted")}
+                </Link>
+              </>
+            )}
+          </div>
+        </nav>
+      </header>
+
+      {/* Content wrapper */}
+      <div className="relative z-10 flex flex-col min-h-screen pt-[68px]">
 
         {/* Hero Section */}
-        <main className="flex-grow flex flex-col items-center justify-center px-6 pt-16 pb-14 text-center">
+        <main id="about" className="flex-grow flex flex-col items-center justify-center px-6 pt-16 pb-14 text-center">
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -205,7 +191,7 @@ const Home = () => {
         </main>
 
         {/* Interactive Scroll Video Section */}
-        <section ref={videoSectionRef} className="relative w-full max-w-7xl mx-auto px-6 pt-4 pb-20 flex flex-col items-center justify-start">
+        <section id="how-it-works" ref={videoSectionRef} className="relative w-full max-w-7xl mx-auto px-6 pt-4 pb-20 flex flex-col items-center justify-start">
           <motion.div
             style={{ opacity, scale }}
             className="w-full h-[65vh] sm:h-[75vh] rounded-[2.5rem] overflow-hidden relative shadow-2xl border border-white/20 group cursor-default bg-black/50 backdrop-blur-xl"
@@ -258,7 +244,7 @@ const Home = () => {
         </section>
 
         {/* Role Cards Section */}
-        <section className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-24">
+        <section id="ecosystem" className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-24">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-primary-400 text-xs font-bold uppercase tracking-widest block mb-2">
               • KRISHIDHARA ECOSYSTEM

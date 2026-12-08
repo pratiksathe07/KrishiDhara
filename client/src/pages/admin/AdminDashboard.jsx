@@ -208,9 +208,9 @@ const AdminDashboard = () => {
           />
         )}
 
-        {/* Sidebar — Reference Screenshot 1 Style */}
+        {/* Sidebar — Fixed on desktop & slide-over on mobile */}
         <aside
-          className={`fixed lg:sticky top-0 left-0 h-screen w-64 shrink-0 bg-black/60 backdrop-blur-xl border-r border-white/10 transition-transform duration-300 z-50 ${
+          className={`fixed top-0 left-0 h-screen w-64 shrink-0 bg-black/60 backdrop-blur-xl border-r border-white/10 transition-transform duration-300 z-50 ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
         >
@@ -271,9 +271,9 @@ const AdminDashboard = () => {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 min-w-0 flex flex-col">
+        <main className="flex-1 min-w-0 lg:pl-64 pt-16 flex flex-col">
           {/* Top Header */}
-          <header className="h-16 flex items-center justify-between px-5 sm:px-8 bg-black/25 backdrop-blur-md border-b border-white/10 sticky top-0 z-30">
+          <header className="fixed top-0 left-0 lg:left-64 right-0 h-16 flex items-center justify-between px-5 sm:px-8 bg-black/45 backdrop-blur-xl border-b border-white/10 z-30">
             <div className="flex items-center gap-4">
               <button
                 type="button"
