@@ -1,23 +1,22 @@
 # 🌾 KrishiDhara
 
-**KrishiDhara** is a production-grade agricultural services platform connecting Farmers, Agricultural Labour, and Dealers across India. Built on the MERN stack with passwordless OTP-based authentication.
+**KrishiDhara** is a full-stack agricultural services and marketplace platform connecting **Farmers**, **Agricultural Labourers**, **Crop Dealers**, and **Admins** across India. Built on the MERN stack with passwordless OTP authentication, location-aware job/crop feeds, mutual completion tracking, multi-language localization, and containerized Docker deployment.
 
 ---
 
-## Features
+## Key Features
 
-- **Passwordless OTP Authentication** — email-based, no passwords
-- **3 User Roles** — Farmer, Labour, Dealer
-- **Secure OTP Flow** — crypto CSPRNG, bcrypt-hashed, 5-min expiry, 5-attempt limit, 60s resend cooldown
-- **3-Step Registration** — personal info → OTP verify → role-specific profile
-- **Cascading Location Selector** — State → District → Taluka → Village (Farmer)
-- **Labour Skills** — 36 selectable agricultural skills
-- **Dealer Products** — 59 searchable agricultural products
-- **JWT Authentication** — HTTP-only Secure cookies, never localStorage
-- **Role-Based Authorization** — server-enforced, 403 for unauthorized roles
-- **Rate Limiting** — per-IP OTP request and verification limits
-- **Resend Email** — professional HTML OTP emails via Resend SDK
-- **Mobile-First UI** — Tailwind CSS, Inter font, responsive on all screen sizes
+- **Passwordless OTP Authentication** — Email-based registration & login (`crypto.randomInt` CSPRNG, `bcryptjs` hashed OTPs, 5-min expiry, 5-attempt limit, 60s resend cooldown)
+- **4 User Roles & RBAC** — Farmer, Labour, Dealer, and Admin (`authenticateUser` + `authorizeRoles` enforced server-side)
+- **Farmer Labour Post Feed ("Post")** — Social-feed style composer for posting labour requirements (`workType`, worker count, daily wage, start date, urgency, farm location)
+- **Labour Job Discovery ("Get Job")** — Location-aware feed prioritizing nearby jobs with skill filters, search, and direct job applications
+- **Dealer Buying Needs & Farmer Discovery** — Dealers post crop buying needs (`crop`, quantity, expected price, delivery area); Farmers browse active posts filtered by area
+- **2-Step Mutual Completion & Star Ratings** — Both parties confirm completion on Hiring / Purchase transactions before unlocking 1–5 integer star ratings
+- **Help & Support / Admin Governance** — Complaint & report workflow (`KD-YYYYMMDD-...`) and Admin dashboard (`stats`, user status toggling, rating analytics)
+- **Cascading Location Selector** — State → District → Taluka → Village master API
+- **Multi-Language Support (`i18next`)** — English, Hindi (`hi`), Marathi (`mr`), Gujarati (`gu`), and Tamil (`ta`)
+- **Avatar Uploads** — Profile picture upload via `multer` (JPG/JPEG/PNG/WEBP, 5 MB limit)
+- **Dockerized Single-Container Production Build** — Multi-stage `dockerfile` bundling React + Vite behind Nginx alongside the Express API, published on Docker Hub (`pratiksathe07/krishidhara:latest`)
 
 ---
 
@@ -25,260 +24,158 @@
 
 | Layer | Technology |
 |---|---|
-| Frontend | React + Vite + Tailwind CSS v3 |
-| Routing | React Router v6 |
-| Forms | React Hook Form |
-| HTTP Client | Axios (with credentials) |
-| Notifications | react-hot-toast |
-| Backend | Node.js + Express.js |
-| Database | MongoDB + Mongoose |
-| Authentication | JWT + HTTP-only cookies |
-| Email | Resend SDK |
-| OTP | crypto.randomInt + bcryptjs |
-| Security | helmet, cors, express-rate-limit |
+| Frontend | React 19 + Vite 8 + Tailwind CSS v3 + Framer Motion + Lucide React |
+| Routing & Forms | React Router v7 + React Hook Form |
+| Localization | `i18next` + `react-i18next` + `i18next-browser-languagedetector` |
+| HTTP & Notifications | Axios (`withCredentials: true`) + `react-hot-toast` |
+| Backend | Node.js (v24) + Express v5 |
+| Database | MongoDB Atlas + Mongoose v9 |
+| Authentication & Security | JWT (HTTP-only cookies), Helmet, CORS, `express-rate-limit`, `bcryptjs` |
+| Email & Uploads | Nodemailer / Resend SDK + Multer |
+| Containerization | Docker (multi-stage `node:22-alpine` + Nginx reverse proxy) |
 
 ---
 
 ## Project Structure
 
-```
+```text
 KrishiDhara/
-├── client/                         ← Vite React frontend
+├── dockerfile                            ← Multi-stage build (Vite dist + Express + Nginx)
+├── STQA_Testing_Report_KrishiDhara.txt   ← Complete 15-practical STQA testing documentation
+├── requirement.txt
+├── client/                               ← React + Vite frontend
 │   └── src/
-│       ├── components/
-│       │   ├── ui/                 ← Input, Select, Button, OTPInput, StepIndicator
-│       │   ├── LocationSelector.jsx
-│       │   ├── SkillSelector.jsx
-│       │   ├── ProductSelector.jsx
-│       │   └── ProtectedRoute.jsx
-│       ├── context/
-│       │   └── AuthContext.jsx     ← Global auth state (cookie-based)
+│       ├── components/                   ← ProtectedRoute, LocationSelector, ratings, dealer/farmer modals, ui/
+│       ├── constants/                    ← roles.js, labourSkills.js, dealerProducts.js, supportCategories.js
+│       ├── context/AuthContext.jsx       ← Cookie-based global auth state
+│       ├── locales/                      ← en, hi, mr, gu, ta translation JSONs
 │       ├── pages/
-│       │   ├── auth/               ← Login, Register (3 steps × 3 roles)
-│       │   ├── farmer/             ← FarmerDashboard
-│       │   ├── labour/              ← LabourDashboard
-│       │   └── dealer/             ← DealerDashboard
-│       ├── services/               ← api.js, authService.js, locationService.js
-│       └── constants/              ← roles.js, labourSkills.js, dealerProducts.js
-│
-└── server/                         ← Express backend
-    ├── config/                     ← db.js, env.js
-    ├── constants/                  ← roles.js, labourSkills.js, dealerProducts.js
-    ├── controllers/                ← authController.js, locationController.js
-    ├── data/                       ← locations.json (India location data)
-    ├── middleware/                 ← authenticate.js, authorize.js, errorHandler.js
-    ├── models/                     ← User.js, OtpVerification.js
-    ├── routes/                     ← authRoutes.js, locationRoutes.js
-    ├── services/                   ← emailService.js (Resend)
-    └── utils/                      ← otp.js, jwt.js, AppError.js
+│       │   ├── auth/                     ← Login, 3-step Register
+│       │   ├── farmer/                   ← FarmerDashboard, FarmerPostFeed, HireLabour, DealerRequirements, ViewDealers
+│       │   ├── labour/                   ← LabourDashboard, GetJob, FindWork, LabourTransactionsPanel
+│       │   ├── dealer/                   ← DealerDashboard, DealerPostFeed, DealerProfile, DealerTransactionsPanel
+│       │   ├── admin/                    ← AdminDashboard, AdminRatingStats, ReportsComplaints
+│       │   └── support/                  ← HelpSupportPage
+│       └── services/                     ← api.js + module service wrappers
+└── server/                               ← Express v5 backend
+    ├── app.js                            ← Global middlewares, security headers, route mounts, error handler
+    ├── server.js                         ← MongoDB connection + HTTP listener
+    ├── config/                           ← db.js, env.js
+    ├── constants/                        ← roles.js, labourSkills.js, dealerProducts.js
+    ├── controllers/                      ← auth, admin, complaint, dealer, labourHiring, labourRequirement, location, purchaseTransaction, rating, user
+    ├── data/locations.json               ← Cascading location master data
+    ├── middleware/                       ← authenticate.js, authorize.js, errorHandler.js, uploadMiddleware.js
+    ├── models/                           ← User, OtpVerification, LabourRequirement, LabourHiring, PurchaseRequirement, PurchaseTransaction, Rating, Complaint
+    ├── routes/                           ← Express REST routers mounted under /api/*
+    ├── services/emailService.js          ← OTP email delivery
+    └── utils/                            ← otp.js, jwt.js, AppError.js, ratingStats.js, transactionCompletion.js
 ```
 
 ---
 
-## Prerequisites
+## Environment Setup (`server/.env`)
 
-- Node.js v18+
-- MongoDB Atlas account (or local MongoDB)
-- Resend account + API key
-
----
-
-## Environment Setup
-
-### Server (`server/.env`)
-
-Copy `server/.env.example` and fill in values:
+Copy `server/.env.example` to `server/.env` and configure your values (matching `server/config/env.js`):
 
 ```env
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/krishidhara
+MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/krishidhara
 JWT_SECRET=your_minimum_32_char_jwt_secret_here
 JWT_EXPIRES_IN=7d
 VERIFICATION_TOKEN_SECRET=another_minimum_32_char_secret_here
 VERIFICATION_TOKEN_EXPIRES_IN=10m
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
-EMAIL_FROM=KrishiDhara <noreply@yourdomain.com>
+EMAIL_USER=your_gmail@gmail.com
+EMAIL_PASS=your_app_password
+EMAIL_FROM=KrishiDhara <your_gmail@gmail.com>
 NODE_ENV=development
 PORT=5000
 CLIENT_URL=http://localhost:5173
 ```
 
-### Client (`client/.env`) — Optional in development
+---
 
-```env
-# Leave empty in dev (Vite proxy handles /api → backend)
-# Set in production:
-# VITE_API_URL=https://api.yourdomain.com/api
+## Running with Docker (Recommended)
+
+KrishiDhara is packaged as a single production container (`node:22-alpine` + Nginx on port `5173` + Express on port `5000`) and published on Docker Hub at **`pratiksathe07/krishidhara`**.
+
+### Option 1: Pull & Run from Docker Hub
+
+```powershell
+docker pull pratiksathe07/krishidhara:latest
+docker run -d --name krishidhara-app -p 5173:5173 --env-file server/.env -v krishidhara_uploads:/app/server/uploads pratiksathe07/krishidhara:latest
 ```
+
+### Option 2: Build Locally from `dockerfile`
+
+```powershell
+docker build -f dockerfile -t krishidhara .
+docker run -d --name krishidhara-app -p 5173:5173 --env-file server/.env -v krishidhara_uploads:/app/server/uploads krishidhara
+```
+
+Then verify in your terminal & browser:
+- Logs: `docker logs -f krishidhara-app`
+- Frontend: `http://localhost:5173`
+- API Health: `http://localhost:5173/api/health`
 
 ---
 
-## Running the Project
+## Running Locally (Without Docker)
 
-### Backend
+### Backend (`server/`)
 
-```bash
+```powershell
 cd server
-cp .env.example .env   # Fill in your values
 npm install
-npm run dev            # nodemon — auto-restarts on changes
+npm run dev     # Starts nodemon server on http://localhost:5000
 ```
 
-### Frontend
+### Frontend (`client/`)
 
-```bash
+```powershell
 cd client
 npm install
-npm run dev            # Vite dev server at http://localhost:5173
+npm run dev     # Starts Vite dev server on http://localhost:5173 (proxies /api -> :5000)
 ```
-
-The Vite dev server proxies `/api` requests to `http://localhost:5000`, so no CORS setup needed in development.
 
 ---
 
-## API Endpoints
+## API Overview
 
-### Authentication
-
-| Method | Endpoint | Description |
+| Prefix | Router | Purpose |
 |---|---|---|
-| POST | `/api/auth/request-otp` | Step 1: Validate + send OTP |
-| POST | `/api/auth/verify-otp` | Step 2: Verify OTP, get verificationToken |
-| POST | `/api/auth/register` | Step 3: Final registration |
-| POST | `/api/auth/login/request-otp` | Login Step 1: Send OTP to registered email |
-| POST | `/api/auth/login/verify-otp` | Login Step 2: Verify OTP, issue auth cookie |
-| POST | `/api/auth/logout` | Clear auth cookie |
-| GET | `/api/auth/me` | Get current authenticated user |
-
-### Location
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/locations/states` | All states |
-| GET | `/api/locations/states/:stateId/districts` | Districts for a state |
-| GET | `/api/locations/districts/:districtId/talukas` | Talukas for a district |
-| GET | `/api/locations/talukas/:talukaId/villages` | Villages for a taluka |
+| `/api/health` | `app.js` | Health check (`200 OK`) |
+| `/api/auth` | `authRoutes.js` | Registration OTP (3 steps), Login OTP, `/logout`, `/me` |
+| `/api/locations` | `locationRoutes.js` | States, Districts, Talukas, Villages lookup |
+| `/api/users` | `userRoutes.js` | Browse labours/dealers, profile & avatar upload |
+| `/api/labour-requirements` | `labourRequirementRoutes.js` | Farmer labour posts CRUD, status toggle, community/job feed |
+| `/api/labour-hirings` | `labourHiringRoutes.js` | Job applications, accept/reject, 2-step mutual completion |
+| `/api/dealer` | `dealerRoutes.js` | Dealer crop purchase requirements CRUD & farmer discovery feed |
+| `/api/purchase-transactions` | `purchaseTransactionRoutes.js` | Crop sale transactions & 2-step mutual completion |
+| `/api/ratings` | `ratingRoutes.js` | Star-only ratings (1–5) & rating summaries |
+| `/api/complaints` | `complaintRoutes.js` | Help & support complaints / reports |
+| `/api/admin` | `adminRoutes.js` | Admin stats, user status management, rating monitoring |
 
 ---
 
-## Registration Flow
+## Testing & Quality Assurance (STQA)
 
-```
-Step 1 → POST /api/auth/request-otp
-  - Validate all Step 1 fields server-side
-  - Check no duplicate email/mobile
-  - Generate CSPRNG 6-digit OTP (crypto.randomInt)
-  - Hash OTP with bcrypt (never store plaintext)
-  - Send professional HTML email via Resend
-  - Return: { email }
+All 15 SC3404 STQA practicals have been documented and verified non-destructively in [STQA_Testing_Report_KrishiDhara.txt](./STQA_Testing_Report_KrishiDhara.txt):
 
-Step 2 → POST /api/auth/verify-otp
-  - Verify OTP hash, expiry (5 min), attempts (max 5)
-  - Mark OTP session as verified
-  - Return: { verificationToken } (signed JWT, 10 min)
-
-Step 3 → POST /api/auth/register
-  - Verify verificationToken (backend enforced — cannot skip Step 2)
-  - Validate role-specific data
-  - Create User document in MongoDB
-  - Issue auth JWT via HTTP-only cookie
-  - Return: safe user data
-```
-
----
-
-## OTP Security
-
-| Property | Value |
-|---|---|
-| Length | 6 digits |
-| Generation | `crypto.randomInt` (CSPRNG) |
-| Storage | bcrypt hash only |
-| Expiry | 5 minutes |
-| Max attempts | 5 |
-| Resend cooldown | 60 seconds |
-| Rate limit (request) | 5 per 15 min per IP |
-| Rate limit (verify) | 10 per 15 min per IP |
-| OTP in response | Never |
-| OTP in logs | Never |
-| OTP in localStorage | Never |
-
----
-
-## Role Authorization
-
-Backend enforces authorization — frontend routes are a UX convenience only.
-
-```js
-// Protect a route to Farmer only:
-router.get("/farmer-data", authenticateUser, authorizeRoles("farmer"), handler);
-
-// Allow multiple roles:
-router.get("/shared", authenticateUser, authorizeRoles("farmer", "dealer"), handler);
-```
-
-Unauthorized access returns `403 Forbidden`.
+- **Unit Testing & Coverage (`node --test --experimental-test-coverage`):** 9 / 9 unit tests passed (`99.60%` lines, `92.41%` branches, `100.00%` functions across tested utilities & RBAC middleware)
+- **HTTP Integration & Black-Box Suite (EP, BVA, Decision Table):** All executed route, auth guard (`401`/`403`), 4-level location, `experienceYears` (`0–60`), and rating (`1–5`) validation checks passed
+- **Frontend Linting & Bundle:** `oxlint` scanned 81 files with `0` errors (`134` warnings); `vite build` bundled 2,443 modules in `7.66s`
 
 ---
 
 ## Security Checklist
 
 - [x] Helmet HTTP security headers
-- [x] CORS restricted to CLIENT_URL
-- [x] Global + OTP-specific rate limiting
-- [x] Input validation (express validator + Mongoose)
-- [x] OTP hashed with bcrypt
-- [x] JWT in HTTP-only, Secure, SameSite=Strict cookie
-- [x] No secrets in source code
-- [x] Stack traces hidden in production
-- [x] Duplicate email/mobile checks
-- [x] Verification token enforces OTP completion
-- [x] Role validated server-side (never trust frontend)
-- [x] Inactive accounts blocked
-- [x] Skills/products validated against authoritative backend lists
-- [x] TTL index auto-deletes OTP sessions after 30 minutes
-
----
-
-## Production Deployment
-
-### Frontend (Vercel)
-
-1. Push `client/` to GitHub
-2. Import to Vercel
-3. Set environment variable: `VITE_API_URL=https://api.yourdomain.com/api`
-4. Deploy
-
-### Backend (Render / Railway)
-
-1. Push `server/` to GitHub
-2. Set all environment variables from `.env.example`
-3. Start command: `npm start`
-4. Set `NODE_ENV=production`
-5. Update `CLIENT_URL` to your Vercel frontend URL
-
-### Database (MongoDB Atlas)
-
-1. Create cluster
-2. Create database user
-3. Whitelist backend server IP
-4. Copy connection string to `MONGO_URI`
-
-### Email (Resend)
-
-1. Create account at resend.com
-2. Add and verify your domain
-3. Create API key
-4. Set `RESEND_API_KEY` and `EMAIL_FROM`
-
----
-
-## MongoDB Indexes
-
-The following indexes are created automatically:
-- `users.email` — unique
-- `users.mobile` — unique
-- `otpverifications.email + type` — compound lookup index
-- `otpverifications.createdAt` — TTL index (auto-delete after 30 min)
+- [x] CORS restricted to `CLIENT_URL` with credentials support
+- [x] Global + OTP-specific IP rate limiting (`express-rate-limit`)
+- [x] Server-side validation + Mongoose schema constraints
+- [x] OTPs generated via `crypto.randomInt` and stored only as `bcryptjs` hashes with 30-minute TTL auto-cleanup
+- [x] JWT stored in HTTP-only cookies (never `localStorage`)
+- [x] Role-based access control (`farmer`, `labour`, `dealer`, `admin`) enforced in backend middleware
+- [x] Secrets kept strictly out of source control and Docker image layers
 
 ---
 
